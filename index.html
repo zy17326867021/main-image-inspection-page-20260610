@@ -1277,17 +1277,18 @@
       display: block;
     }
 
+    .menu-footer {
+      margin-top: 8px;
+      border-top: 1px solid #f0f2f6;
+    }
+
     .menu-foot {
       height: 28px;
-      margin-top: 8px;
       width: 100%;
       display: flex;
       align-items: center;
       padding: 0 7px;
-      border-top: 1px solid #f0f2f6;
-      border-right: 0;
-      border-bottom: 0;
-      border-left: 0;
+      border: 0;
       background: #ffffff;
       color: #653cff;
       cursor: pointer;
@@ -1799,7 +1800,10 @@
                         <button class="menu-item" type="button" data-skill="搜索意图分析"><span>⚒</span><span>搜索意图分析</span><small title="定位人群画像">定位人群画像</small></button>
                       </div>
                       <div class="menu-empty" id="skillSearchEmpty">未找到匹配技能</div>
-                      <button class="menu-foot" type="button" data-skill="创建技能">⊕ 创建技能</button>
+                      <div class="menu-footer">
+                        <button class="menu-foot" type="button" data-skill="创建技能">⊕ 创建技能</button>
+                        <button class="menu-foot" type="button">⊕ 技能广场</button>
+                      </div>
                     </div>
 
                     <div class="dialog-menu scene-menu" id="sceneMenu">
