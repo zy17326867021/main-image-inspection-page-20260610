@@ -1277,28 +1277,43 @@
       display: block;
     }
 
-    .menu-footer {
-      margin-top: 8px;
-      border-top: 1px solid #f0f2f6;
-    }
-
     .menu-foot {
-      height: 28px;
-      width: 100%;
+      position: sticky;
+      bottom: -10px;
+      min-height: 44px;
+      margin-top: 8px;
       display: flex;
       align-items: center;
-      padding: 0 7px;
-      border: 0;
+      gap: 8px;
+      padding: 8px 7px 0;
+      border-top: 1px solid #f0f2f6;
       background: #ffffff;
+      color: #653cff;
+      font-size: var(--composer-font-size);
+    }
+
+    .menu-foot button {
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
       color: #653cff;
       cursor: pointer;
       font: inherit;
       font-size: var(--composer-font-size);
-      text-align: left;
+      padding: 0 7px;
     }
 
-    .menu-foot:hover {
+    .menu-foot button:hover {
       background: #f6f2ff;
+    }
+
+    .menu-foot .create-skill {
+      margin-left: auto;
+      min-width: 78px;
     }
 
     .product-picker {
@@ -1800,9 +1815,9 @@
                         <button class="menu-item" type="button" data-skill="搜索意图分析"><span>⚒</span><span>搜索意图分析</span><small title="定位人群画像">定位人群画像</small></button>
                       </div>
                       <div class="menu-empty" id="skillSearchEmpty">未找到匹配技能</div>
-                      <div class="menu-footer">
-                        <button class="menu-foot" type="button" data-skill="创建技能">⊕ 创建技能</button>
-                        <button class="menu-foot" type="button">⊕ 技能广场</button>
+                      <div class="menu-foot">
+                        <button type="button">⊕ 技能广场</button>
+                        <button class="create-skill" type="button" data-skill="创建技能">创建技能</button>
                       </div>
                     </div>
 
