@@ -1747,14 +1747,6 @@
                         </svg>
                         <span>上传excel</span>
                       </button>
-                      <button class="menu-item" type="button" id="chooseProductItem">
-                        <svg class="attach-ico" viewBox="0 0 16 16" aria-hidden="true">
-                          <path d="M3.3 6.1l4.7-2.7 4.7 2.7-4.7 2.7z"></path>
-                          <path d="M3.3 6.1v5.4l4.7 2.7 4.7-2.7V6.1"></path>
-                          <path d="M8 8.8v5.4"></path>
-                        </svg>
-                        <span>选择商品</span>
-                      </button>
                     </div>
 
                     <div class="dialog-menu mode-menu" id="modeMenu">
@@ -2054,7 +2046,7 @@
       toggleMenu(sceneMenu, sceneBtn);
     });
 
-    chooseProductItem.addEventListener("click", event => {
+    chooseProductItem?.addEventListener("click", event => {
       event.stopPropagation();
       closeMenus();
       productPicker.classList.add("open");
