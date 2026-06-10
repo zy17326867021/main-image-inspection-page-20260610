@@ -1280,12 +1280,24 @@
     .menu-foot {
       height: 28px;
       margin-top: 8px;
+      width: 100%;
       display: flex;
       align-items: center;
       padding: 0 7px;
       border-top: 1px solid #f0f2f6;
+      border-right: 0;
+      border-bottom: 0;
+      border-left: 0;
+      background: #ffffff;
       color: #653cff;
+      cursor: pointer;
+      font: inherit;
       font-size: var(--composer-font-size);
+      text-align: left;
+    }
+
+    .menu-foot:hover {
+      background: #f6f2ff;
     }
 
     .product-picker {
@@ -1787,7 +1799,7 @@
                         <button class="menu-item" type="button" data-skill="搜索意图分析"><span>⚒</span><span>搜索意图分析</span><small title="定位人群画像">定位人群画像</small></button>
                       </div>
                       <div class="menu-empty" id="skillSearchEmpty">未找到匹配技能</div>
-                      <div class="menu-foot">⊕ 技能广场</div>
+                      <button class="menu-foot" type="button" data-skill="创建技能">⊕ 创建技能</button>
                     </div>
 
                     <div class="dialog-menu scene-menu" id="sceneMenu">
@@ -1963,7 +1975,7 @@
     function filterSkills() {
       const keyword = skillSearch.value.trim().toLowerCase();
       let visibleCount = 0;
-      skillMenu.querySelectorAll("[data-skill]").forEach(item => {
+      skillMenu.querySelectorAll(".menu-list [data-skill]").forEach(item => {
         const name = item.dataset.skill.toLowerCase();
         const isVisible = !keyword || name.includes(keyword);
         item.hidden = !isVisible;
