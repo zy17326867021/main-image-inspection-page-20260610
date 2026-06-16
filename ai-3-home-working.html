@@ -1,0 +1,2620 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI经营中心</title>
+  <style>
+    :root {
+      --purple: #6b38ff;
+      --purple-2: #8e63ff;
+      --text: #202124;
+      --sub: #8b9098;
+      --line: #e7eaf1;
+      --bg: #f7f9ff;
+      --icon: #555b66;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #eef2f8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text);
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+
+    .stage-shell {
+      position: relative;
+      width: min(100vw, 1640px);
+      height: min(100vh, 1036px);
+      overflow: visible;
+    }
+
+    .stage {
+      width: 1640px;
+      height: 1036px;
+      transform-origin: top left;
+      position: absolute;
+      left: 0;
+      top: 0;
+      background:
+        radial-gradient(620px 120px at 770px 384px, rgba(168, 107, 255, .20), transparent 68%),
+        radial-gradient(560px 110px at 1134px 377px, rgba(73, 207, 177, .16), transparent 67%),
+        radial-gradient(850px 190px at 334px -235px, rgba(191, 205, 255, .24), transparent 70%),
+        linear-gradient(180deg, #f8fbff 0%, #f5f8ff 100%);
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 14px 60px rgba(24, 35, 72, .16);
+    }
+
+    svg.icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 auto;
+    }
+
+    .app {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(620px 120px at 770px 384px, rgba(168, 107, 255, .20), transparent 68%),
+        radial-gradient(560px 110px at 1134px 377px, rgba(73, 207, 177, .16), transparent 67%),
+        radial-gradient(850px 190px at 334px -235px, rgba(191, 205, 255, .24), transparent 70%),
+        linear-gradient(180deg, #f8fbff 0%, #f5f8ff 100%);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 200px;
+      height: 1018px;
+      background: rgba(255,255,255,.86);
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(67, 82, 130, .07);
+      padding: 18px 12px 12px;
+      color: #22262d;
+    }
+    .side-head {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .brand-ai {
+      color: var(--purple);
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -.8px;
+      position: relative;
+      padding-right: 2px;
+    }
+    .brand-ai::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      right: -1px;
+      top: -2px;
+      background: #7a46ff;
+    }
+    .fold {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #9aa1ad;
+      border-radius: 3px;
+      position: relative;
+    }
+    .fold::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 7px;
+      border-left: 1.5px solid #9aa1ad;
+    }
+    .nav-group { display: grid; gap: 6px; }
+    .nav-item {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #20242b;
+      position: relative;
+    }
+    .nav-item svg { width: 17px; height: 17px; color: #4d535d; }
+    .nav-item.active {
+      color: var(--purple);
+      background: #f2ecff;
+      box-shadow: inset 0 0 0 1px #e5d7ff;
+    }
+    .nav-item.active svg { color: var(--purple); }
+    .shortcut {
+      margin-left: auto;
+      color: #b092ff;
+      font-size: 13px;
+      display: flex;
+      gap: 3px;
+    }
+    .key {
+      min-width: 18px;
+      height: 20px;
+      border-radius: 4px;
+      background: #e4d7ff;
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+    }
+    .nav-item .down { margin-left: auto; width: 13px; height: 13px; color: #949aa4; }
+    .divider { height: 31px; border-bottom: 1px solid #e7eaf0; margin: 0 0 8px; }
+    .section-title {
+      padding: 0 8px;
+      margin: 0 0 10px;
+      height: 20px;
+      line-height: 20px;
+      font-size: 13px;
+      color: #c1c4cb;
+    }
+    .red-dot {
+      position: absolute;
+      right: 12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff3b56;
+    }
+    .history {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      height: 176px;
+      padding-top: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0), #fff 14%);
+      box-shadow: 0 -16px 18px -22px rgba(32, 41, 64, .35);
+    }
+    .history-title {
+      color: #bec2ca;
+      font-size: 13px;
+      padding-left: 8px;
+      margin-bottom: 10px;
+    }
+    .history-line {
+      height: 32px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #505865;
+    }
+    .all-records {
+      height: 24px;
+      border: 1px solid #dfe4ec;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #383f4a;
+      margin-top: 5px;
+    }
+
+    .assistant-bubble {
+      position: absolute;
+      top: 106px;
+      left: 1252px;
+      width: 227px;
+      height: 40px;
+      background: rgba(255,255,255,.92);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(111, 126, 170, .08);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 8px;
+      font-size: 14px;
+      color: #262b34;
+      z-index: 2;
+    }
+    .assistant-bubble::after {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: 20px;
+      border-left: 8px solid rgba(255,255,255,.92);
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+
+    .assistant {
+      position: absolute;
+      top: 78px;
+      left: 1434px;
+      width: 160px;
+      height: 163px;
+      z-index: 1;
+    }
+
+    .assistant img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .main {
+      position: absolute;
+      top: 0;
+      left: 228px;
+      width: 1412px;
+      height: 1050px;
+    }
+    .hero {
+      position: absolute;
+      top: 60px;
+      left: 156px;
+      width: 1100px;
+    }
+    .title-row {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      padding-left: 50px;
+      gap: 16px;
+      font-size: 32px;
+      line-height: 44px;
+      letter-spacing: 0;
+    }
+    .title-row .primary {
+      color: var(--purple);
+      font-weight: 800;
+    }
+    .title-row .bar {
+      width: 1px;
+      height: 24px;
+      background: #d9dce5;
+      margin: 0 2px;
+    }
+    .title-row .subhead {
+      font-weight: 400;
+      color: #25272d;
+    }
+    .stage.default-state .title-row .primary {
+      font-style: italic;
+      position: relative;
+    }
+    .stage.default-state .title-row .primary::after {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 0;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #7b4dff;
+      box-shadow: -9px 8px 0 -3px #7b4dff;
+    }
+    .tabs-line {
+      margin-top: 88px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      padding-left: 50px;
+      gap: 24px;
+    }
+    .tag {
+      height: 34px;
+      min-width: 76px;
+      padding: 0 12px;
+      border: 1px solid #cdd5e3;
+      color: #30343b;
+      border-radius: 3px;
+      background: rgba(255,255,255,.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 16px;
+      font-family: inherit;
+      cursor: pointer;
+      appearance: none;
+      transition: background .16s ease, border-color .16s ease, color .16s ease;
+    }
+    .tag.active {
+      height: 36px;
+      border-color: #7d4cff;
+      background: #f7f3ff;
+      color: var(--purple);
+      box-shadow: inset 0 0 0 1px rgba(125,76,255,.12);
+    }
+    .tag:hover { border-color: #9f82ff; color: var(--purple); }
+    .tag:focus-visible { outline: 2px solid rgba(125, 76, 255, .32); outline-offset: 2px; }
+    .tag svg { width: 16px; height: 16px; }
+
+    .input-area {
+      --composer-font-size: 14px;
+      position: absolute;
+      top: 204px;
+      left: 50px;
+      width: 1000px;
+      height: 198px;
+      z-index: 10;
+    }
+
+    .composer {
+      position: relative;
+      width: 1000px;
+      height: 174px;
+      border: 1.5px solid #c2b1f7;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(101, 60, 255, 0.12);
+      overflow: visible;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .stage.default-state .query-suggestions {
+      display: none;
+    }
+
+    .stage.default-state .composer.has-attachment .query-suggestions {
+      display: flex;
+    }
+
+    .composer.active,
+    .composer:focus-within {
+      border-color: #c2b1f7;
+      box-shadow: 0 12px 28px rgba(101, 60, 255, 0.12);
+    }
+
+    .composer.deep-selected {
+      border-color: #653cff;
+      box-shadow: 0 13px 30px rgba(101, 60, 255, 0.16);
+    }
+
+    .query-suggestions {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-bottom: 1px solid #f0f2f6;
+      border-radius: 8px 8px 0 0;
+      background: #ffffff;
+      box-shadow: 0 12px 26px rgba(29, 33, 41, 0.04);
+    }
+
+    .composer.has-attachment .query-suggestions {
+      min-height: 36px;
+      padding: 5px 14px;
+    }
+
+    .query-title {
+      flex: 0 0 auto;
+      color: #9aa3b2;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .query-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+
+    .query-list::-webkit-scrollbar { display: none; }
+
+    .query-chip {
+      height: 28px;
+      max-width: 280px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #e1e5ee;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #596273;
+      font: inherit;
+      font-size: 14px;
+      padding: 0 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 4px 12px rgba(29, 33, 41, 0.04);
+      cursor: pointer;
+    }
+
+    .composer.has-attachment .query-chip {
+      height: 24px;
+      font-size: 13px;
+      padding: 0 12px;
+    }
+
+    .query-chip:hover {
+      color: #653cff;
+      border-color: #d7c9ff;
+      background: #f7f3ff;
+    }
+
+    .prompt-row {
+      height: 96px;
+      padding: 12px 18px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      align-content: flex-start;
+      gap: 6px;
+      position: relative;
+    }
+
+    .composer.has-attachment .prompt-row {
+      height: 72px;
+      padding: 8px 16px 0;
+      gap: 4px;
+    }
+
+    .query-carousel {
+      position: absolute;
+      left: 18px;
+      top: 12px;
+      height: 22px;
+      max-width: 390px;
+      overflow: hidden;
+      color: #b5bdc9;
+      font-size: var(--composer-font-size);
+      line-height: 22px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .query-carousel[hidden] {
+      display: none;
+    }
+
+    .query-carousel-text {
+      display: inline-block;
+      animation: querySlideIn .28s ease both;
+    }
+
+    .query-carousel-text.is-leaving {
+      animation: querySlideOut .22s ease both;
+    }
+
+    @keyframes querySlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes querySlideOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-10px); }
+    }
+
+    .prompt-tag {
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 4px 0 8px;
+      border-radius: 5px;
+      background: #f0ebff;
+      color: #653cff;
+      font-size: var(--composer-font-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .prompt-tag[hidden] { display: none; }
+
+    .prompt-tag button {
+      width: 18px;
+      height: 18px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: #653cff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font: inherit;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .prompt-tag button:hover { background: #e5dcff; }
+
+    .prompt-tag.tag-list {
+      height: auto;
+      max-width: 100%;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .skill-token {
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 4px 0 8px;
+      border-radius: 5px;
+      background: #f0ebff;
+      color: #653cff;
+      font-size: var(--composer-font-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      top: 26px;
+      z-index: 80;
+      min-width: 180px;
+      max-width: 360px;
+      padding: 9px 14px;
+      border-radius: 7px;
+      background: rgba(32, 36, 43, .92);
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 20px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -8px);
+      transition: opacity .16s ease, transform .16s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .attachment-preview {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+
+    .attachment-preview::-webkit-scrollbar {
+      display: none;
+    }
+
+    .attachment-preview[hidden] {
+      display: none;
+    }
+
+    .attachment-file-card {
+      width: 268px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #f2f3f5;
+    }
+
+    .attachment-file-card.image-card {
+      width: 86px;
+      height: 48px;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .attachment-file-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      background: #60c36b;
+      color: #0f3d17;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .attachment-thumb {
+      width: 40px;
+      height: 40px;
+      display: none;
+      border-radius: 7px;
+      object-fit: cover;
+      background: #e6e9f0;
+      flex: 0 0 auto;
+    }
+
+    .attachment-file-card.image-card .attachment-thumb {
+      display: block;
+    }
+
+    .attachment-file-card.image-card .attachment-file-icon,
+    .attachment-file-card.image-card .attachment-file-info {
+      display: none;
+    }
+
+    .attachment-file-icon::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      border-top: 7px solid #d9f1dc;
+      border-left: 7px solid transparent;
+    }
+
+    .attachment-file-icon.image {
+      background: #7c8cff;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    .attachment-file-icon.image::before {
+      border-top-color: #dfe3ff;
+    }
+
+    .attachment-file-info {
+      min-width: 0;
+    }
+
+    .attachment-file-name {
+      max-width: 210px;
+      color: #20242b;
+      font-size: 14px;
+      line-height: 17px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .attachment-file-meta {
+      color: #9aa3b2;
+      font-size: 12px;
+      line-height: 15px;
+      white-space: nowrap;
+    }
+
+    .attachment-remove {
+      margin-left: auto;
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(32, 36, 43, .08);
+      color: #596273;
+      cursor: pointer;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1;
+      padding: 0;
+      flex: 0 0 auto;
+    }
+
+    .attachment-remove:hover {
+      color: #653cff;
+      background: #e5dcff;
+    }
+
+    .prompt-input {
+      flex: 1;
+      min-width: 0;
+      height: 70px;
+      resize: none;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #2d333b;
+      font: inherit;
+      font-size: var(--composer-font-size);
+      line-height: 22px;
+      padding: 0;
+    }
+
+    .prompt-input::placeholder { color: #b5bdc9; }
+
+    .composer.has-attachment .prompt-input {
+      flex-basis: 100%;
+      height: 24px;
+      line-height: 22px;
+    }
+
+    .composer-toolbar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 10px;
+      height: 68px;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .composer.has-attachment .composer-toolbar {
+      height: 52px;
+      bottom: 6px;
+    }
+
+    .tool {
+      height: 36px;
+      min-width: 32px;
+      border: 1px solid #dde1e8;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #333a46;
+      font: inherit;
+      font-size: var(--composer-font-size);
+      padding: 0 12px;
+      white-space: nowrap;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .tool:hover,
+    .tool.active,
+    .tool[aria-expanded="true"] {
+      color: #653cff;
+      background: #f4f0ff;
+    }
+
+    #autoBtn.active {
+      box-sizing: border-box;
+      width: 102px;
+      height: 36px;
+      min-width: 102px;
+      padding: 4px 8px;
+      gap: 4px;
+      border: 1px solid #1677ff;
+      border-radius: 5px;
+      color: #653cff;
+      background: linear-gradient(259.11deg, #faf6ff 0%, #f2f5ff 70%, #f1f4ff 100%);
+    }
+
+    #autoBtn.active .ico {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+      color: #653cff;
+      stroke-width: 1.7;
+    }
+
+    #autoBtn.active #autoModeLabel {
+      font-weight: 600;
+      line-height: 16px;
+    }
+
+    .tool.icon-only {
+      padding: 0;
+      width: 44px;
+      border-color: transparent;
+      color: #111111;
+      font-size: 32px;
+    }
+
+    .tool .ico,
+    .deep-toggle .ico {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      color: currentColor;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .send {
+      margin-left: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #a98af6;
+      display: grid;
+      place-items: center;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .knowledge-toggle {
+      margin-left: auto;
+      width: 36px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: #4b5563;
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--composer-font-size);
+      padding: 0;
+      position: relative;
+    }
+
+    .knowledge-toggle:hover .knowledge-tip,
+    .knowledge-toggle:focus-visible .knowledge-tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .knowledge-tip {
+      position: absolute;
+      right: 0;
+      bottom: 30px;
+      padding: 7px 10px;
+      border-radius: 5px;
+      background: #3e3e40;
+      color: #fff;
+      font-size: var(--composer-font-size);
+      line-height: 18px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: .16s ease;
+    }
+
+    .knowledge-tip::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      bottom: -6px;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid #3e3e40;
+    }
+
+    .knowledge-switch {
+      width: 28px;
+      height: 16px;
+      border-radius: 999px;
+      background: #cfd5df;
+      padding: 2px;
+      transition: background .16s ease;
+      flex: 0 0 auto;
+    }
+
+    .knowledge-switch::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      display: block;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(32, 41, 64, .18);
+      transition: transform .16s ease;
+    }
+
+    .knowledge-toggle.is-on .knowledge-switch {
+      background: #653cff;
+    }
+
+    .knowledge-toggle.is-on .knowledge-switch::before {
+      transform: translateX(12px);
+    }
+
+    .send-arrow {
+      width: 22px;
+      height: 22px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .deep-toggle {
+      display: none;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #4b5563;
+      cursor: pointer;
+      margin-left: auto;
+      padding: 0;
+      position: relative;
+    }
+
+    .deep-toggle.is-on {
+      color: #653cff;
+      background: #f0ebff;
+    }
+
+    .deep-tip {
+      position: absolute;
+      right: -8px;
+      bottom: 38px;
+      padding: 7px 10px;
+      border-radius: 5px;
+      background: #3e3e40;
+      color: #fff;
+      font-size: var(--composer-font-size);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: .16s ease;
+    }
+
+    .deep-tip::after {
+      content: "";
+      position: absolute;
+      right: 15px;
+      bottom: -6px;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid #3e3e40;
+    }
+
+    .deep-toggle:hover .deep-tip,
+    .deep-toggle:focus-visible .deep-tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dialog-menu,
+    .product-picker {
+      position: absolute;
+      z-index: 30;
+      border: 1px solid #eceff4;
+      border-radius: 7px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(29, 33, 41, 0.12);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: .16s ease;
+    }
+
+    .dialog-menu.open,
+    .product-picker.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .attach-menu {
+      left: 0;
+      bottom: 58px;
+      width: 150px;
+      padding: 8px;
+    }
+
+    .mode-menu {
+      left: 62px;
+      bottom: 58px;
+      width: 132px;
+      padding: 8px;
+    }
+
+    .skill-menu {
+      left: 158px;
+      top: 42px;
+      bottom: auto;
+      width: 258px;
+      padding: 10px;
+      max-height: 260px;
+      overflow: hidden;
+    }
+
+    .scene-menu {
+      left: 270px;
+      right: auto;
+      bottom: 58px;
+      width: 124px;
+      padding: 8px;
+    }
+
+    .menu-search {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 9px;
+      border-radius: 5px;
+      background: #f5f6f8;
+      color: #b2b6bf;
+      font-size: var(--composer-font-size);
+    }
+
+    .menu-search input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #333a46;
+      font: inherit;
+      padding: 0;
+    }
+
+    .menu-search input::placeholder { color: #b2b6bf; }
+
+    .menu-list {
+      margin-top: 7px;
+      display: grid;
+      gap: 2px;
+      max-height: 210px;
+      overflow: hidden;
+    }
+
+    .skill-menu .menu-list {
+      max-height: 166px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 3px;
+    }
+
+    .skill-menu .menu-list::-webkit-scrollbar { width: 4px; }
+    .skill-menu .menu-list::-webkit-scrollbar-thumb { border-radius: 999px; background: #d7dce6; }
+
+    .menu-item {
+      width: 100%;
+      min-height: 28px;
+      display: grid;
+      grid-template-columns: 18px 1fr auto;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: #333a46;
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--composer-font-size);
+      text-align: left;
+      padding: 5px 7px;
+    }
+
+    .menu-item:hover,
+    .menu-item.selected {
+      color: #653cff;
+      background: #f6f2ff;
+    }
+
+    .menu-item small {
+      grid-column: 2 / 4;
+      color: #9aa3b2;
+      font-size: var(--composer-font-size);
+      line-height: 20px;
+      margin-top: -2px;
+    }
+
+    .scene-ico,
+    .attach-ico,
+    .mode-ico {
+      width: 16px;
+      height: 16px;
+      color: #595959;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .scene-ico.fill {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .menu-item:hover .mode-ico,
+    .menu-item.selected .mode-ico,
+    .menu-item:hover .attach-ico,
+    .menu-item.selected .attach-ico {
+      color: currentColor;
+    }
+
+    .skill-menu .menu-item {
+      min-height: 52px;
+      align-items: start;
+      padding: 7px;
+    }
+
+    .skill-menu .menu-item small {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .menu-empty {
+      display: none;
+      padding: 18px 8px;
+      color: #9aa3b2;
+      font-size: var(--composer-font-size);
+      text-align: center;
+    }
+
+    .menu-empty.visible { display: block; }
+
+    .menu-foot {
+      position: sticky;
+      bottom: -10px;
+      min-height: 44px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 7px 0;
+      border-top: 1px solid #f0f2f6;
+      background: #ffffff;
+      color: #653cff;
+      font-size: var(--composer-font-size);
+    }
+
+    .menu-foot button {
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: #653cff;
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--composer-font-size);
+      padding: 0 7px;
+    }
+
+    .menu-foot button:hover {
+      background: #f6f2ff;
+    }
+
+    .menu-foot .create-skill {
+      margin-left: auto;
+      min-width: 78px;
+    }
+
+    .product-picker {
+      left: 0;
+      right: 0;
+      bottom: calc(100% + 48px);
+      padding: 14px;
+    }
+
+    .product-picker-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: #1f2329;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .product-status {
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 8px;
+      border-radius: 6px;
+      color: #ff375f;
+      background: #fff1f4;
+      font-size: var(--composer-font-size);
+      font-weight: 600;
+    }
+
+    .product-close {
+      margin-left: auto;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: #8b9099;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .product-box {
+      display: grid;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #dfe3ea;
+      border-radius: 6px;
+    }
+
+    .product-placeholder {
+      color: #8b95a3;
+      font-size: var(--composer-font-size);
+      line-height: 1.8;
+    }
+
+    .product-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .product-filter {
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #d9dde5;
+      border-radius: 6px;
+      background: #fff;
+      color: #343a44;
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--composer-font-size);
+      padding: 0 10px;
+    }
+
+    .product-filter:hover,
+    .product-filter.selected {
+      color: #653cff;
+      border-color: #d7c9ff;
+      background: #f7f3ff;
+    }
+
+    .disclaimer {
+      height: 18px;
+      margin-top: 9px;
+      text-align: center;
+      color: #c0c6d0;
+      font-size: var(--composer-font-size);
+      display: none;
+    }
+
+    .skills {
+      position: absolute;
+      top: 454px;
+      left: -50px;
+      width: 1200px;
+    }
+    .stage.default-state .skills {
+      top: 791px;
+    }
+
+    .daily-report {
+      position: absolute;
+      top: 404px;
+      left: -50px;
+      width: 1200px;
+      height: 358px;
+      padding: 16px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #e8e0ff 0%, #ece7ff 100%);
+      box-shadow: 0 10px 28px rgba(108, 73, 255, .08);
+    }
+
+    .stage:not(.default-state) .daily-report {
+      display: none;
+    }
+
+    .daily-head {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      color: #252932;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .daily-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .daily-title::before {
+      content: "✦";
+      color: #6b38ff;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .daily-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #818896;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .daily-link span {
+      color: #4d7cff;
+      font-weight: 600;
+    }
+
+    .daily-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .daily-item {
+      height: 84px;
+      display: grid;
+      grid-template-columns: 58px 1fr 108px;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 1px 0 rgba(218, 222, 232, .55);
+    }
+
+    .daily-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f7fbff 0%, #edf3ff 100%);
+      font-size: 30px;
+      color: #4d7cff;
+      position: relative;
+    }
+
+    .daily-icon::after {
+      content: "";
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff7ddc;
+      box-shadow: -5px -4px 0 -2px #fff;
+    }
+
+    .daily-copy strong {
+      display: block;
+      height: 26px;
+      color: #20242b;
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 800;
+    }
+
+    .daily-copy p {
+      margin: 3px 0 0;
+      color: #5d6470;
+      font-size: 16px;
+      line-height: 22px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .daily-copy em {
+      color: #ff4058;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .daily-action {
+      justify-self: end;
+      width: 96px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid #5b83ff;
+      border-radius: 5px;
+      background: #fff;
+      color: #4974ff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .daily-action svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
+    }
+    .skills h2 {
+      margin: 0 0 22px;
+      height: 28px;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px 12px;
+    }
+    .card {
+      width: 392px;
+      height: 138px;
+      background: rgba(255,255,255,.92);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 0 rgba(221,225,232,.45);
+      position: relative;
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 24px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #171a20;
+      white-space: nowrap;
+    }
+    .pill {
+      height: 18px;
+      border-radius: 3px;
+      padding: 0 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 700;
+    }
+    .pill.orange { color: #a25c1b; background: #ffe9d0; }
+    .pill.green { color: #0a9669; background: #d7f8ed; }
+    .desc {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 20px;
+      color: #9da3ad;
+      max-width: 360px;
+    }
+    .meta {
+      position: absolute;
+      left: 16px;
+      bottom: 15px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1d222a;
+    }
+    .avatar-group {
+      width: 31.5px;
+      height: 18px;
+      display: inline-flex;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .av {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      margin-left: -5px;
+      background: #ddd;
+    }
+    .av:first-child { margin-left: 0; }
+    .av.a {
+      background:
+        radial-gradient(circle at 53% 35%, #ffd2c2 0 30%, transparent 31%),
+        linear-gradient(135deg, #f34a65, #283b78);
+    }
+    .av.b {
+      background:
+        radial-gradient(circle at 48% 36%, #ffd9b7 0 31%, transparent 32%),
+        linear-gradient(135deg, #18a7a9, #3d628e);
+    }
+    .meta-item { display: inline-flex; align-items: center; gap: 5px; }
+    .meta svg { width: 12px; height: 12px; color: #737b87; }
+
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/><path d="M3 12h12"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5h7l2 2H21v9.5H3z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.2 3 14.8 0 18"/><path d="M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M8 7h8v12H6V9"/><path d="M12 3v10"/><path d="M8 7l4-4 4 4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14 5l5 5L10 19H5v-5z"/><path d="M16 3l5 5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1l2.7 7.3L22 11l-7.3 2.7L12 23l-2.7-9.3L2 11l7.3-2.7z"/></symbol>
+    <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5l12 9"/><path d="M8 16.5l5-3.8"/><path d="M13 11.3L20 6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M7 15l4-4 3 3 2-2 3 3"/><circle cx="8" cy="9" r="1.4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h11a4 4 0 0 0 0-8 6 6 0 0 0-11.7 1.5A3.5 3.5 0 0 0 7 18z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14v15H5z"/><path d="M8 3v4M16 3v4M5 9h14"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19h17"/><path d="M7 16V9M12 16V5M17 16v-7"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="10" r="2.5"/><path d="M15 15a5 5 0 0 1 6 5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><path d="M5 4h14v6H5zM5 14h14v6H5z"/><path d="M8 7h.1M8 17h.1M11 7h6M11 17h6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-search-bag" viewBox="0 0 24 24"><path d="M8 9V7a4 4 0 0 1 8 0v2"/><path d="M5 9h14l-1 11H6z"/><circle cx="11" cy="14" r="3"/><path d="M13.5 16.5l2 2"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M7 8V6a5 5 0 0 1 10 0v2"/><path d="M5 8h14l-1 13H6z"/><path d="M12 12v5M9.5 14.5h5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 19V5"/><path d="M8 17h3V9H8zM13 17h3V6h-3zM18 17h3v-5h-3z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 8-8"/><path d="M12 8v4l4 2"/><path d="M19 4l-3 3"/></symbol>
+    <symbol id="i-ad" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M8 15l2-6 2 6M8.7 13h2.6"/><path d="M15 9v6M15 12h1.5a1.5 1.5 0 0 0 0-3H15"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M5 10h14l-1-5H6z"/><path d="M7 10v10h10V10"/><path d="M9 20v-6h6v6"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M8 20v-8h8v8"/><path d="M8 15h8"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24"><path d="M5 5h6v6H5zM14 5h5v5h-5zM5 14h5v5H5z"/><path d="M16.5 14v5M14 16.5h5"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><path d="M6 17l6-12"/><path d="M11 17l6-12"/><path d="M9 12h8"/><path d="M5 21l3-6M14 21l3-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6h14v10H9l-4 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M6 11l6-6 6 6"/></symbol>
+  </svg>
+
+  <div class="stage-shell" id="stageShell">
+  <main class="stage default-state" aria-label="AI经营中心页面还原">
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <section class="app">
+      <aside class="sidebar">
+        <div class="side-head">
+          <div class="brand"><span class="brand-ai">AI</span><span>经营中心</span></div>
+          <div class="fold"></div>
+        </div>
+        <nav class="nav-group">
+          <div class="nav-item active"><svg class="icon"><use href="#i-plus-circle"/></svg>布置工作<span class="shortcut"><span class="key">⌘</span><span class="key">K</span></span></div>
+          <div class="nav-item"><svg class="icon"><use href="#i-scissors"/></svg>AI技能库</div>
+          <div class="nav-item"><svg class="icon"><use href="#i-image"/></svg>AI作战室</div>
+          <div class="nav-item"><svg class="icon"><use href="#i-cloud"/></svg>AI全托管<svg class="icon down"><use href="#i-chevron-down"/></svg></div>
+          <div class="nav-item"><svg class="icon"><use href="#i-calendar"/></svg>长期任务<svg class="icon down"><use href="#i-chevron-down"/></svg></div>
+        </nav>
+        <div class="divider"></div>
+        <div class="section-title">超级工具</div>
+        <nav class="nav-group">
+          <div class="nav-item"><svg class="icon"><use href="#i-chart"/></svg>超级运营</div>
+          <div class="nav-item"><svg class="icon"><use href="#i-bars"/></svg>超级大表<span class="red-dot"></span></div>
+          <div class="nav-item"><svg class="icon"><use href="#i-cloud"/></svg>团队空间</div>
+          <div class="nav-item"><svg class="icon"><use href="#i-team"/></svg>协同任务<svg class="icon down"><use href="#i-chevron-down"/></svg></div>
+          <div class="nav-item"><svg class="icon"><use href="#i-server"/></svg>超级采控<svg class="icon down"><use href="#i-chevron-down"/></svg></div>
+          <div class="nav-item"><svg class="icon"><use href="#i-box"/></svg>品类规范</div>
+        </nav>
+        <div class="history">
+          <div class="history-title">历史记录</div>
+          <div class="history-line">巡检商详腰带位置<span class="red-dot" style="position:static"></span></div>
+          <div class="history-line">巡检商详腰带位置</div>
+          <div class="history-line">巡检商详腰带位置</div>
+          <div class="all-records"><svg class="icon" style="width:13px;height:13px"><use href="#i-clock"/></svg>全部记录</div>
+        </div>
+      </aside>
+
+      <div class="assistant-bubble">👋 你好，我是你的专属AI助理</div>
+      <div class="assistant" aria-hidden="true"><img src="assistant-avatar-working.png" alt="" /></div>
+
+      <div class="main">
+        <section class="hero">
+          <div class="title-row"><span class="primary" id="heroPrimary">AI经营中心</span><span class="bar"></span><span class="subhead" id="heroSubhead">全场景覆盖，全链路智能</span></div>
+          <div class="tabs-line">
+            <button class="tag" type="button" data-tab="选品" aria-pressed="false"><svg class="icon"><use href="#i-search-bag"/></svg>选品</button>
+            <button class="tag" type="button" data-tab="商品" aria-pressed="false"><svg class="icon"><use href="#i-bag"/></svg>商品</button>
+            <button class="tag" type="button" data-tab="商家" aria-pressed="false"><svg class="icon"><use href="#i-user"/></svg>商家</button>
+            <button class="tag" type="button" data-tab="数据" aria-pressed="false"><svg class="icon"><use href="#i-bars"/></svg>数据</button>
+            <button class="tag" type="button" data-tab="调价" aria-pressed="false"><svg class="icon"><use href="#i-target"/></svg>调价</button>
+            <button class="tag" type="button" data-tab="营销" aria-pressed="false"><svg class="icon"><use href="#i-box"/></svg>营销</button>
+            <button class="tag" type="button" data-tab="投广" aria-pressed="false"><svg class="icon"><use href="#i-ad"/></svg>投广</button>
+            <button class="tag" type="button" data-tab="采购" aria-pressed="false"><svg class="icon"><use href="#i-store"/></svg>采购</button>
+            <button class="tag" type="button" data-tab="库存" aria-pressed="false"><svg class="icon"><use href="#i-warehouse"/></svg>库存</button>
+          </div>
+
+          <section class="input-area">
+            <div class="composer active" id="composer">
+              <div class="query-suggestions" aria-label="推荐 Query">
+                <span class="query-title">推荐 Query</span>
+                <div class="query-list" id="queryList"></div>
+              </div>
+
+              <section class="product-picker" id="productPicker" aria-label="选择商品范围">
+                <div class="product-picker-head">
+                  <span>请选择商品范围并确认</span>
+                  <span class="product-status" id="productStatus">未填写</span>
+                  <button class="product-close" type="button" id="productClose" aria-label="关闭选择商品范围">×</button>
+                </div>
+                <div class="product-box">
+                  <div class="product-placeholder">
+                    <div>1. 您可粘贴/输入/上传SKUid；</div>
+                    <div>2. 也可输入筛选指标，如“类目为运动鞋的商品”，帮您快速定位选品规则；</div>
+                    <div>3. 还可使用下方选品模板、常用指标快捷筛选</div>
+                  </div>
+                  <div class="product-actions">
+                    <button class="product-filter" type="button" data-product-range="所有品">所有品</button>
+                    <button class="product-filter" type="button" data-product-range="动销商品">动销商品</button>
+                    <button class="product-filter" type="button" data-product-range="主站上柜商品">主站上柜商品</button>
+                    <button class="product-filter" type="button" data-product-range="常用指标">常用指标</button>
+                  </div>
+                </div>
+              </section>
+
+              <div class="prompt-row">
+                <div class="query-carousel" id="queryCarousel" aria-hidden="true"><span class="query-carousel-text" id="queryCarouselText"></span></div>
+                <span class="prompt-tag" id="tag" hidden>商品 <button type="button" class="clear-tag" aria-label="移除标签">×</button></span>
+                <span class="prompt-tag" id="deepTag" hidden>深度思考 <button type="button" class="clear-deep" aria-label="移除深度思考">×</button></span>
+                <div class="attachment-preview" id="attachmentPreview" hidden></div>
+                <textarea class="prompt-input" id="prompt" rows="2" placeholder="请输入问题让AI给你做任务，比如：帮我出一份上周销量报告"></textarea>
+              </div>
+              <div class="composer-toolbar">
+                <button class="tool icon-only" type="button" id="plusBtn" aria-label="添加" aria-expanded="false">
+                  <span aria-hidden="true">+</span>
+                </button>
+                <button class="tool" type="button" id="autoBtn" aria-expanded="false">
+                  <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+                    <circle cx="8" cy="8" r="5.5"></circle>
+                    <path d="m6.6 5.4 4 2.6-4 2.6V5.4Z"></path>
+                  </svg>
+                  <span id="autoModeLabel">执行</span>
+                  <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="m4.5 6.2 3.5 3.5 3.5-3.5"></path>
+                  </svg>
+                </button>
+                <button class="tool" type="button" id="skillBtn" aria-expanded="false">
+                  <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M9.3 2.5 13.5 6.7 6.7 13.5 2.5 9.3 9.3 2.5Z"></path>
+                    <path d="M5.5 8.5 7.5 10.5"></path>
+                  </svg>
+                  <span>技能</span>
+                  <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="m4.5 6.2 3.5 3.5 3.5-3.5"></path>
+                  </svg>
+                </button>
+                <button class="deep-toggle" type="button" id="deepBtn" aria-label="深度思考" aria-pressed="false">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <ellipse cx="12" cy="12" rx="8.4" ry="3.8" transform="rotate(45 12 12)"></ellipse>
+                    <ellipse cx="12" cy="12" rx="8.4" ry="3.8" transform="rotate(-45 12 12)"></ellipse>
+                  </svg>
+                  <span class="deep-tip">深度思考</span>
+                </button>
+                <button class="knowledge-toggle" type="button" id="knowledgeToggle" aria-label="引用个人知识库" aria-pressed="false">
+                  <span class="knowledge-switch" aria-hidden="true"></span>
+                  <span class="knowledge-tip">引用个人知识库</span>
+                </button>
+                <button class="send" type="button" id="sendBtn" aria-label="发送">
+                  <svg class="send-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 19V5"></path>
+                    <path d="m5 12 7-7 7 7"></path>
+                  </svg>
+                </button>
+
+                <div class="dialog-menu attach-menu" id="attachMenu">
+                  <button class="menu-item" type="button" id="imageUploadItem">
+                    <svg class="attach-ico" viewBox="0 0 16 16" aria-hidden="true">
+                      <rect x="2.2" y="3" width="11.6" height="10" rx="1.6"></rect>
+                      <circle cx="5.3" cy="6" r="1"></circle>
+                      <path d="M3.4 11.5l3.1-3.2 2.1 2.1 1.4-1.5 2.6 2.6"></path>
+                    </svg>
+                    <span>上传图片</span>
+                  </button>
+                  <button class="menu-item" type="button" id="excelUploadItem">
+                    <svg class="attach-ico" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4.2 2.4h5.2l2.4 2.4v8.8H4.2z"></path>
+                      <path d="M9.4 2.4v2.4h2.4"></path>
+                      <path d="M6.1 7.1l3.6 3.6M9.7 7.1l-3.6 3.6"></path>
+                    </svg>
+                    <span>上传excel</span>
+                  </button>
+                </div>
+
+                <div class="dialog-menu mode-menu" id="modeMenu">
+                  <button class="menu-item" type="button" data-mode="自动"><span>↻</span><span>自动</span></button>
+                  <button class="menu-item" type="button" data-mode="问答"><span>?</span><span>问答</span></button>
+                  <button class="menu-item selected" type="button" data-mode="执行"><span>▶</span><span>执行</span></button>
+                  <button class="menu-item" type="button" data-mode="网页代理"><span>⌁</span><span>网页代理</span></button>
+                </div>
+
+                <div class="dialog-menu skill-menu" id="skillMenu">
+                  <label class="menu-search" for="skillSearch"><span aria-hidden="true">⌕</span><input id="skillSearch" type="search" placeholder="请输入关键词" autocomplete="off"></label>
+                  <div class="menu-list">
+                    <button class="menu-item selected" type="button" data-skill="商品特殊属性打标"><span>⚒</span><span>商品特殊属性打标</span><small>线上智能化多个标签的打标操作</small></button>
+                    <button class="menu-item" type="button" data-skill="商品上下柜"><span>⚒</span><span>商品上下柜</span><small>一键完成多场景商品上下架操作</small></button>
+                    <button class="menu-item" type="button" data-skill="库存巡检"><span>⚒</span><span>库存巡检</span><small>多维度查询商品及赠品现货状态</small></button>
+                    <button class="menu-item" type="button" data-skill="价格巡检"><span>⚒</span><span>价格巡检</span><small>抓取全渠道商品前台展示售价</small></button>
+                    <button class="menu-item" type="button" data-skill="商详主图巡检"><span>⚒</span><span>商详主图巡检</span><small>检查指定 SKU 主图是否含百亿补贴等指定元素</small></button>
+                    <button class="menu-item" type="button" data-skill="商品归属修改"><span>⚒</span><span>商品归属修改</span><small>快速变更商品对接人员与岗位信息</small></button>
+                    <button class="menu-item" type="button" data-skill="搜索词排名监控"><span>⚒</span><span>搜索词排名监控</span><small>追踪核心关键词搜索排名变化</small></button>
+                    <button class="menu-item" type="button" data-skill="商品中差评回复"><span>⚒</span><span>商品中差评回复</span><small>快速回复中差评</small></button>
+                    <button class="menu-item" type="button" data-skill="搜索意图分析"><span>⚒</span><span>搜索意图分析</span><small>定位人群画像</small></button>
+                  </div>
+                  <div class="menu-empty" id="skillSearchEmpty">未找到匹配技能</div>
+                  <div class="menu-foot">
+                    <button type="button">⊕ 技能广场</button>
+                    <button class="create-skill" type="button" id="createSkillBtn">创建技能</button>
+                  </div>
+                </div>
+                <input id="imageFileInput" type="file" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif,image/svg+xml" multiple hidden>
+                <input id="excelFileInput" type="file" accept=".xls,.xlsx,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" multiple hidden>
+              </div>
+            </div>
+            <div class="disclaimer">内容由AI生成，仅供参考</div>
+          </section>
+
+          <section class="daily-report" id="dailyReport" aria-label="运营日报">
+            <div class="daily-head">
+              <div class="daily-title">运营日报</div>
+              <div class="daily-link">♘ 行业报告推荐：<span>品类消费趋势报告</span></div>
+            </div>
+            <div class="daily-list">
+              <article class="daily-item">
+                <div class="daily-icon">▣</div>
+                <div class="daily-copy">
+                  <strong>库存巡检</strong>
+                  <p><em>⚠ 318 个SKU库存无货</em>&nbsp;&nbsp;请尽快跟进补货，若暂不补货需及时处理商品上下架状态哦</p>
+                </div>
+                <button class="daily-action" type="button"><svg class="icon"><use href="#i-download"/></svg>下载报告</button>
+              </article>
+              <article class="daily-item">
+                <div class="daily-icon">￥</div>
+                <div class="daily-copy">
+                  <strong>价格巡检</strong>
+                  <p>6个SKU的主图及到手价已核查完毕，请下载明细查看。有问题及时调整，避免影响正常售卖</p>
+                </div>
+                <button class="daily-action" type="button"><svg class="icon"><use href="#i-download"/></svg>下载报告</button>
+              </article>
+              <article class="daily-item">
+                <div class="daily-icon">▤</div>
+                <div class="daily-copy">
+                  <strong>商品信息巡检</strong>
+                  <p>共巡检2,127个商品，优先处理 <em>⚠ 297 个高风险商品</em> 快跟进补货，避免影响正常售卖</p>
+                </div>
+                <button class="daily-action" type="button"><svg class="icon"><use href="#i-share"/></svg>查看详情</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="skills">
+            <h2>技能推荐</h2>
+            <div class="grid">
+              <article class="card">
+                <div class="card-title">中秋主题营销货品筹备</div>
+                <div class="desc">1.节目趋势调研&nbsp;－&nbsp;2.应季商品选品&nbsp;－&nbsp;3.供应商提前备货&nbsp;－&nbsp;4.节目素材制作</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">日常库存动态监控 <span class="pill orange">↗ 规避缺货损失</span></div>
+                <div class="desc">1.库存数据采集&nbsp;－&nbsp;2.库存预警分析&nbsp;－&nbsp;3.补货需求提报&nbsp;－&nbsp;4.滞销清仓</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">618大促风险巡检 <span class="pill green">↗ 保障大促体验</span></div>
+                <div class="desc">1.商品上下柜&nbsp;－&nbsp;2.主图巡检&nbsp;－&nbsp;3.价格巡检&nbsp;－&nbsp;4.库存巡检</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">活动商品招商&选品 <span class="pill orange">↗ 提升业绩</span></div>
+                <div class="desc">1.品类规划&nbsp;－&nbsp;2.商家招商&nbsp;－&nbsp;3.商品筛选&nbsp;－&nbsp;4.利润评估</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">大商超采销助理数据月度复盘 <span class="pill orange">↗ 提升业绩</span></div>
+                <div class="desc">1.商超数据指标汇总&nbsp;－&nbsp;2.业务问题诊断&nbsp;－&nbsp;3.优秀经验提炼&nbsp;－&nbsp;4.下月计划制定</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">中秋主题营销货品筹备</div>
+                <div class="desc">1.节目趋势调研&nbsp;－&nbsp;2.应季商品选品&nbsp;－&nbsp;3.供应商提前备货&nbsp;－&nbsp;4.节目素材制作</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">618大促风险巡检 <span class="pill green">↗ 保障大促体验</span></div>
+                <div class="desc">1.商品上下柜&nbsp;－&nbsp;2.主图巡检&nbsp;－&nbsp;3.价格巡检&nbsp;－&nbsp;4.库存巡检</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">活动商品招商&选品 <span class="pill orange">↗ 提升业绩</span></div>
+                <div class="desc">1.品类规划&nbsp;－&nbsp;2.商家招商&nbsp;－&nbsp;3.商品筛选&nbsp;－&nbsp;4.利润评估</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">中秋主题营销货品筹备</div>
+                <div class="desc">1.节目趋势调研&nbsp;－&nbsp;2.应季商品选品&nbsp;－&nbsp;3.供应商提前备货&nbsp;－&nbsp;4.节目素材制作</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">618大促风险巡检 <span class="pill green">↗ 保障大促体验</span></div>
+                <div class="desc">1.商品上下柜&nbsp;－&nbsp;2.主图巡检&nbsp;－&nbsp;3.价格巡检&nbsp;－&nbsp;4.库存巡检</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">活动商品招商&选品 <span class="pill orange">↗ 提升业绩</span></div>
+                <div class="desc">1.品类规划&nbsp;－&nbsp;2.商家招商&nbsp;－&nbsp;3.商品筛选&nbsp;－&nbsp;4.利润评估</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+              <article class="card">
+                <div class="card-title">日常库存动态监控 <span class="pill orange">↗ 规避缺货损失</span></div>
+                <div class="desc">1.库存数据采集&nbsp;－&nbsp;2.库存预警分析&nbsp;－&nbsp;3.补货需求提报&nbsp;－&nbsp;4.滞销清仓</div>
+                <div class="meta"><span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span><span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>32,092</span><span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>128</span></div>
+              </article>
+            </div>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script>
+    const skillSets = {
+      "选品": {
+        hint: "支持趋势洞察、应季选品、货品池筛选、爆品推荐等能力。",
+        cards: [
+          ["夏季高潜货品池搭建", "1.热销趋势分析 － 2.品类机会识别 － 3.高潜商品筛选 － 4.货品池生成", "提升选品效率", "green"],
+          ["商机榜单爆品推荐", "1.榜单采集 － 2.销量结构拆解 － 3.竞品价格对比 － 4.推荐清单输出", "发现增长机会", "orange"],
+          ["新品首发选品评估", "1.用户偏好分析 － 2.供给缺口识别 － 3.新品画像生成 － 4.上新建议", "", ""],
+          ["区域门店适配选品", "1.门店消费洞察 － 2.区域偏好聚类 － 3.商品匹配 － 4.差异化铺货", "提升转化", "orange"],
+          ["节日主题货品策划", "1.节日需求预测 － 2.主题品类组合 － 3.供应商匹配 － 4.清单沉淀", "", ""],
+          ["低效商品替换建议", "1.动销诊断 － 2.替代品搜索 － 3.毛利测算 － 4.替换方案生成", "优化货盘", "green"]
+        ]
+      },
+      "商品": {
+        hint: "支持商品上下柜、批量改标题、优化素材图等能力。",
+        cards: [
+          ["中秋主题营销货品筹备", "1.节目趋势调研 － 2.应季商品选品 － 3.供应商提前备货 － 4.节目素材制作", "", ""],
+          ["日常库存动态监控", "1.库存数据采集 － 2.库存预警分析 － 3.补货需求提报 － 4.滞销清仓", "规避缺货损失", "orange"],
+          ["618大促风险巡检", "1.商品上下柜 － 2.主图巡检 － 3.价格巡检 － 4.库存巡检", "保障大促体验", "green"],
+          ["活动商品招商&选品", "1.品类规划 － 2.商家招商 － 3.商品筛选 － 4.利润评估", "提升业绩", "orange"],
+          ["大商超采销数据复盘", "1.指标汇总 － 2.业务问题诊断 － 3.经验提炼 － 4.下月计划制定", "提升业绩", "orange"],
+          ["商品标题批量优化", "1.标题问题识别 － 2.关键词补齐 － 3.合规校验 － 4.批量改写", "", ""]
+        ]
+      },
+      "商家": {
+        hint: "支持商家分层、招商跟进、履约巡检、合作复盘等能力。",
+        cards: [
+          ["重点商家经营诊断", "1.经营数据汇总 － 2.问题商家定位 － 3.原因拆解 － 4.改善动作生成", "提升协同", "orange"],
+          ["潜力商家招商清单", "1.行业供给扫描 － 2.商家资质筛选 － 3.合作价值评估 － 4.邀约名单输出", "", ""],
+          ["商家履约风险巡检", "1.发货时效监控 － 2.售后指标分析 － 3.异常预警 － 4.跟进建议", "降低风险", "green"],
+          ["商家活动报名提醒", "1.活动规则读取 － 2.商家匹配 － 3.报名状态跟踪 － 4.提醒话术生成", "", ""],
+          ["供应商月度复盘", "1.销售贡献核算 － 2.毛利变化分析 － 3.问题归因 － 4.合作策略", "提升业绩", "orange"],
+          ["商家沟通纪要整理", "1.会议内容提取 － 2.待办识别 － 3.责任人匹配 － 4.进度追踪", "", ""]
+        ]
+      },
+      "数据": {
+        hint: "支持经营看板、指标诊断、异常归因、复盘报告等能力。",
+        cards: [
+          ["品类经营日报生成", "1.核心指标汇总 － 2.环比波动识别 － 3.异常归因 － 4.日报输出", "", ""],
+          ["销售波动原因诊断", "1.订单趋势分析 － 2.价格活动拆解 － 3.流量变化定位 － 4.结论生成", "快速定位", "green"],
+          ["毛利结构月度复盘", "1.毛利分层 － 2.品类贡献拆解 － 3.低毛利识别 － 4.优化建议", "提升利润", "orange"],
+          ["大促数据战报", "1.活动指标抓取 － 2.目标达成评估 － 3.爆品排行 － 4.复盘沉淀", "", ""],
+          ["门店销量异常预警", "1.门店数据巡检 － 2.异常点识别 － 3.影响范围判断 － 4.处理建议", "规避损失", "orange"],
+          ["经营指标口径校验", "1.指标定义读取 － 2.计算口径比对 － 3.差异定位 － 4.修正说明", "", ""]
+        ]
+      },
+      "调价": {
+        hint: "支持价格巡检、竞价分析、促销测算、调价建议等能力。",
+        cards: [
+          ["竞品价格自动巡检", "1.竞品采集 － 2.价格差异识别 － 3.利润影响测算 － 4.调价建议", "提升竞争力", "green"],
+          ["大促促销价测算", "1.活动门槛读取 － 2.成本毛利核算 － 3.价格区间生成 － 4.方案对比", "", ""],
+          ["价格异常风险预警", "1.低价异常扫描 － 2.规则命中判断 － 3.影响商品定位 － 4.风险处理", "规避损失", "orange"],
+          ["爆品跟价策略生成", "1.热销商品识别 － 2.对手价格跟踪 － 3.库存状态判断 － 4.跟价策略", "", ""],
+          ["毛利保护调价建议", "1.成本变化分析 － 2.毛利红线校验 － 3.可调区间测算 － 4.建议输出", "保护毛利", "green"],
+          ["价格带结构复盘", "1.价格带分布 － 2.成交贡献拆解 － 3.空白带识别 － 4.补齐建议", "", ""]
+        ]
+      },
+      "营销": {
+        hint: "支持活动策划、素材生成、主题货品、营销复盘等能力。",
+        cards: [
+          ["中秋主题活动策划", "1.节日热点分析 － 2.主题卖点提炼 － 3.货品组合 － 4.活动方案生成", "", ""],
+          ["营销素材批量精修", "1.素材问题识别 － 2.卖点补齐 － 3.图文优化 － 4.版本输出", "提升转化", "green"],
+          ["会员触达话术生成", "1.人群分层 － 2.权益匹配 － 3.话术生成 － 4.触达节奏建议", "", ""],
+          ["活动转化复盘", "1.转化数据汇总 － 2.链路漏斗拆解 － 3.问题定位 － 4.优化动作", "提升业绩", "orange"],
+          ["爆品卖点提炼", "1.评论洞察 － 2.详情页分析 － 3.核心卖点抽取 － 4.投放文案", "", ""],
+          ["营销日历规划", "1.节庆节点梳理 － 2.品类适配 － 3.活动排期 － 4.任务分发", "", ""]
+        ]
+      },
+      "投广": {
+        hint: "支持广告计划、投放人群、预算分配、效果复盘等能力。",
+        cards: [
+          ["广告预算智能分配", "1.预算池汇总 － 2.历史效果评估 － 3.品类优先级排序 － 4.预算建议", "提升ROI", "green"],
+          ["投放商品白名单", "1.商品表现筛选 － 2.毛利空间校验 － 3.库存状态判断 － 4.投放清单", "", ""],
+          ["关键词投放优化", "1.搜索词分析 － 2.转化词识别 － 3.无效词剔除 － 4.出价建议", "降低浪费", "orange"],
+          ["广告效果日报", "1.曝光点击汇总 － 2.花费转化拆解 － 3.异常计划定位 － 4.日报输出", "", ""],
+          ["人群包策略生成", "1.用户画像分析 － 2.复购偏好识别 － 3.人群组合 － 4.投放建议", "", ""],
+          ["大促投放复盘", "1.投放数据汇总 － 2.ROI拆解 － 3.爆品贡献 － 4.复盘结论", "提升业绩", "orange"]
+        ]
+      },
+      "采购": {
+        hint: "支持采购计划、供应商沟通、补货建议、到货跟踪等能力。",
+        cards: [
+          ["采购计划自动生成", "1.销量预测 － 2.库存水位判断 － 3.采购量测算 － 4.计划输出", "", ""],
+          ["供应商备货提醒", "1.活动排期读取 － 2.备货缺口识别 － 3.供应商匹配 － 4.提醒内容生成", "减少断货", "orange"],
+          ["到货异常跟踪", "1.订单状态抓取 － 2.延迟节点定位 － 3.影响范围判断 － 4.处理建议", "", ""],
+          ["采购成本复盘", "1.成本变化汇总 － 2.供应商对比 － 3.毛利影响测算 － 4.谈判建议", "保护毛利", "green"],
+          ["补货优先级排序", "1.缺货风险识别 － 2.销售贡献评估 － 3.仓配能力校验 － 4.优先级输出", "", ""],
+          ["供应商谈判提纲", "1.历史合作梳理 － 2.价格空间测算 － 3.问题清单 － 4.谈判话术", "", ""]
+        ]
+      },
+      "库存": {
+        hint: "支持库存监控、补货预警、滞销清理、仓配巡检等能力。",
+        cards: [
+          ["库存水位动态监控", "1.库存数据采集 － 2.安全水位判断 － 3.风险商品识别 － 4.预警输出", "规避缺货损失", "orange"],
+          ["滞销库存清理建议", "1.滞销商品定位 － 2.库存金额核算 － 3.清仓方案生成 － 4.动作跟踪", "", ""],
+          ["大促库存风险巡检", "1.活动商品识别 － 2.销量预测 － 3.备货缺口计算 － 4.风险提醒", "保障大促体验", "green"],
+          ["门店库存调拨建议", "1.门店库存对比 － 2.销量差异分析 － 3.调拨路径生成 － 4.执行清单", "", ""],
+          ["补货需求提报助手", "1.缺口识别 － 2.采购量测算 － 3.供应商匹配 － 4.提报内容生成", "", ""],
+          ["仓配异常巡检", "1.仓库状态采集 － 2.履约异常定位 － 3.影响商品识别 － 4.处理建议", "降低风险", "orange"]
+        ]
+      }
+    };
+
+    const defaultCards = [
+      ["活动商品招商&选品", "1.品类规划 － 2.商家招商 － 3.商品筛选 － 4.利润评估", "提升业绩", "orange"],
+      ["日常库存动态监控", "1.库存数据采集 － 2.库存预警分析 － 3.补货需求提报 － 4.滞销清仓", "规避缺货损失", "orange"],
+      ["618大促风险巡检", "1.商品上下柜 － 2.主图巡检 － 3.价格巡检 － 4.库存巡检", "保障大促体验", "green"],
+      ["跨品类联合营销", "1.品类关联分析 － 2.联合方案策划 － 3.商品组合打包 － 4.营销资源匹配", "品类协同增长", "orange"],
+      ["大商超采销助理数据月度复盘", "1.商超数据指标汇总 － 2.业务问题诊断 － 3.优秀经验提炼 － 4.下月计划制定", "提升业绩", "orange"],
+      ["中秋主题营销货品筹备", "1.节目趋势调研 － 2.应季商品选品 － 3.供应商提前备货 － 4.节目素材制作", "", ""],
+      ["活动商品招商&选品", "1.品类规划 － 2.商家招商 － 3.商品筛选 － 4.利润评估", "提升业绩", "orange"],
+      ["日常库存动态监控", "1.库存数据采集 － 2.库存预警分析 － 3.补货需求提报 － 4.滞销清仓", "规避缺货损失", "orange"],
+      ["618大促风险巡检", "1.商品上下柜 － 2.主图巡检 － 3.价格巡检 － 4.库存巡检", "保障大促体验", "green"],
+      ["跨品类联合营销", "1.品类关联分析 － 2.联合方案策划 － 3.商品组合打包 － 4.营销资源匹配", "品类协同增长", "orange"],
+      ["大商超采销助理数据月度复盘", "1.商超数据指标汇总 － 2.业务问题诊断 － 3.优秀经验提炼 － 4.下月计划制定", "提升业绩", "orange"],
+      ["中秋主题营销货品筹备", "1.节目趋势调研 － 2.应季商品选品 － 3.供应商提前备货 － 4.节目素材制作", "", ""]
+    ];
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    function makeCard(card, index) {
+      const [title, desc, badge, tone] = card;
+      const badgeHtml = badge ? ` <span class="pill ${tone === "green" ? "green" : "orange"}">↗ ${escapeHtml(badge)}</span>` : "";
+      const views = index % 3 === 1 ? "31,846" : index % 3 === 2 ? "28,716" : "32,092";
+      const stars = index % 4 === 0 ? "146" : "128";
+      return `
+        <article class="card">
+          <div class="card-title">${escapeHtml(title)}${badgeHtml}</div>
+          <div class="desc">${escapeHtml(desc)}</div>
+          <div class="meta">
+            <span class="meta-item"><span class="avatar-group"><span class="av a"></span><span class="av b"></span></span>292</span>
+            <span class="meta-item"><svg class="icon"><use href="#i-chat"/></svg>${views}</span>
+            <span class="meta-item"><svg class="icon"><use href="#i-star"/></svg>${stars}</span>
+          </div>
+        </article>`;
+    }
+
+    const placeholders = {
+      "选品": "输入心仪品类，一键筛选热门爆款",
+      "商品": "请输入商品SKU、链接或商品标题，我来处理商品任务",
+      "商家": "输入商家名称、店铺或合作需求，我来处理商家相关任务",
+      "数据": "输入要查看的数据指标，例如转化、流量、库存或价格带",
+      "调价": "说出调价目标，例如跟价竞品、恢复毛利或批量改价",
+      "营销": "输入活动目标，我来生成素材、卖点和投放建议",
+      "投广": "输入投放目标、预算或人群，我来规划投广任务",
+      "采购": "输入采购对象、数量或供应计划，我来处理采购任务",
+      "库存": "输入仓库、SKU或预警规则，我来检查库存风险",
+      "自动": "请输入问题让AI给你做任务，比如：帮我出一份上周销量报告",
+      "执行": "请输入要执行的任务，例如批量改标题或优化素材图",
+      "问答": "请输入想咨询的问题，我来直接回答",
+      "网页代理": "请输入网页任务，我来帮你访问、提取或操作页面"
+    };
+
+    const querySets = {
+      "选品": [
+        "【三级部门】的【三级品类】最近1周的引品建议",
+        "我想了解【】内，【】最新资讯"
+      ],
+      "商品": [
+        "帮我把这批sku做中台上柜",
+        "我有一批sku要在标题增加【618】",
+        "帮我给一批商品打上【新品】标签",
+        "sku特殊属性里设置为【厂直发货】"
+      ],
+      "商家": [
+        "需要进行产品线绑定店铺",
+        "请处理产品线解绑店铺"
+      ],
+      "数据": [
+        "昨日销量Top10的品牌",
+        "昨天有没有需要关注的搜索词，比如搜索词暴增/暴跌",
+        "有哪些商家近7日的广告消耗下滑超过10%"
+      ],
+      "调价": [
+        "请帮忙巡检APP和PC端的商品价格",
+        "未来7天有没有商品有破价风险"
+      ],
+      "营销": [
+        "搜索会场下拉关键词提报",
+        "查看商品参与了哪些营销活动"
+      ],
+      "投广": [
+        "创建cps单品计划",
+        "帮我推荐潜力单品",
+        "投放快车计划"
+      ],
+      "采购": [
+        "出单规则参数配置",
+        "赠品缺货监测"
+      ],
+      "库存": [
+        "当前哪些商品有断货风险？",
+        "暂停售卖 SKU 到货后如何录入库存？"
+      ]
+    };
+
+    const stage = document.querySelector(".stage");
+    const stageShell = document.getElementById("stageShell");
+    const grid = document.querySelector(".grid");
+    const heroPrimary = document.getElementById("heroPrimary");
+    const heroSubhead = document.getElementById("heroSubhead");
+    const composer = document.getElementById("composer");
+    const queryList = document.getElementById("queryList");
+    const queryCarousel = document.getElementById("queryCarousel");
+    const queryCarouselText = document.getElementById("queryCarouselText");
+    const tag = document.getElementById("tag");
+    const deepTag = document.getElementById("deepTag");
+    const toast = document.getElementById("toast");
+    const attachmentPreview = document.getElementById("attachmentPreview");
+    const prompt = document.getElementById("prompt");
+    const plusBtn = document.getElementById("plusBtn");
+    const autoBtn = document.getElementById("autoBtn");
+    const skillBtn = document.getElementById("skillBtn");
+    const autoModeLabel = document.getElementById("autoModeLabel");
+    const deepBtn = document.getElementById("deepBtn");
+    const knowledgeToggle = document.getElementById("knowledgeToggle");
+    const sendBtn = document.getElementById("sendBtn");
+    const imageUploadItem = document.getElementById("imageUploadItem");
+    const imageFileInput = document.getElementById("imageFileInput");
+    const excelUploadItem = document.getElementById("excelUploadItem");
+    const excelFileInput = document.getElementById("excelFileInput");
+    const productPicker = document.getElementById("productPicker");
+    const productClose = document.getElementById("productClose");
+    const productStatus = document.getElementById("productStatus");
+    const modeMenu = document.getElementById("modeMenu");
+    const skillMenu = document.getElementById("skillMenu");
+    const skillSearch = document.getElementById("skillSearch");
+    const skillSearchEmpty = document.getElementById("skillSearchEmpty");
+    const createSkillBtn = document.getElementById("createSkillBtn");
+    const attachMenu = document.getElementById("attachMenu");
+    const menus = [modeMenu, skillMenu, attachMenu];
+    let activeScenario = "";
+    let queryCarouselIndex = 0;
+    let queryCarouselTimer = 0;
+    let attachmentSeq = 0;
+    let attachments = [];
+    let activeAttachmentType = "";
+    let selectedSkills = [];
+    let toastTimer = 0;
+
+    const defaultQueryCarousel = [
+      "帮我出一份上周销量报告",
+      "当前哪些商品有断货风险？",
+      "昨日销量Top10的品牌",
+      "帮我推荐潜力单品",
+      "查看商品参与了哪些营销活动"
+    ];
+
+    const excelQuerySuggestions = [
+      "详细分析数据，生成分析报告 →",
+      "根据数据绘制三张可视化图表 →"
+    ];
+
+    const imageQuerySuggestions = [
+      "分析图片内容，提炼核心卖点 →",
+      "根据图片生成商品优化建议 →"
+    ];
+
+    function setTag(value, prefix = "") {
+      const text = `${prefix}${value}`;
+      stopQueryCarousel();
+      clearAttachments();
+      clearSkillSelections();
+      tag.classList.remove("tag-list");
+      tag.innerHTML = `${escapeHtml(text)} <button type="button" class="clear-tag" aria-label="移除标签">×</button>`;
+      tag.hidden = false;
+      prompt.placeholder = placeholders[value] || placeholders[text.replace("@", "")] || placeholders["自动"];
+      composer.classList.add("active");
+    }
+
+    function clearTag() {
+      clearSkillSelections();
+      tag.classList.remove("tag-list");
+      tag.hidden = true;
+      prompt.placeholder = placeholders["自动"];
+      autoBtn.classList.remove("active");
+    }
+
+    function showToast(message) {
+      window.clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add("show");
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
+    }
+
+    function updateSkillMenuSelection() {
+      document.querySelectorAll("[data-skill]").forEach(item => {
+        item.classList.toggle("selected", selectedSkills.includes(item.dataset.skill));
+      });
+    }
+
+    function renderSkillTags() {
+      if (!selectedSkills.length) {
+        tag.classList.remove("tag-list");
+        tag.hidden = true;
+        updateSkillMenuSelection();
+        return;
+      }
+      stopQueryCarousel();
+      clearAttachments();
+      tag.classList.add("tag-list");
+      tag.innerHTML = selectedSkills
+        .map(skill => `<span class="skill-token">@${escapeHtml(skill)} <button type="button" class="clear-skill" data-skill="${escapeHtml(skill)}" aria-label="移除${escapeHtml(skill)}">×</button></span>`)
+        .join("");
+      tag.hidden = false;
+      prompt.placeholder = placeholders["自动"];
+      composer.classList.add("active");
+      updateSkillMenuSelection();
+    }
+
+    function clearSkillSelections() {
+      selectedSkills = [];
+      updateSkillMenuSelection();
+    }
+
+    function toggleSkillSelection(skill) {
+      if (selectedSkills.includes(skill)) {
+        selectedSkills = selectedSkills.filter(item => item !== skill);
+        renderSkillTags();
+        return;
+      }
+      if (selectedSkills.length >= 5) {
+        showToast("最多选择 5 个技能");
+        return;
+      }
+      selectedSkills.push(skill);
+      renderSkillTags();
+    }
+
+    function formatFileSize(bytes) {
+      if (!Number.isFinite(bytes) || bytes <= 0) return "0KB";
+      if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))}KB`;
+      return `${(bytes / 1024 / 1024).toFixed(1)}MB`;
+    }
+
+    function restoreQueriesAfterAttachment() {
+      if (activeAttachmentType) {
+        renderQueries(activeAttachmentType);
+      } else if (activeScenario) {
+        renderQueries(activeScenario);
+      } else {
+        queryList.innerHTML = "";
+      }
+    }
+
+    function clearAttachments() {
+      attachments.forEach(item => {
+        if (item.objectUrl) URL.revokeObjectURL(item.objectUrl);
+      });
+      attachments = [];
+      activeAttachmentType = "";
+      attachmentPreview.innerHTML = "";
+      attachmentPreview.hidden = true;
+      composer.classList.remove("has-attachment");
+      restoreQueriesAfterAttachment();
+    }
+
+    function renderAttachmentPreview() {
+      if (!attachments.length) {
+        clearAttachments();
+        return;
+      }
+
+      attachmentPreview.innerHTML = attachments.map(item => {
+        if (item.type === "image") {
+          return `
+            <div class="attachment-file-card image-card" data-attachment-id="${item.id}">
+              <img class="attachment-thumb" src="${item.objectUrl}" alt="${escapeHtml(item.name)}">
+              <button class="attachment-remove" type="button" data-remove-attachment="${item.id}" aria-label="删除附件">×</button>
+            </div>`;
+        }
+        return `
+          <div class="attachment-file-card" data-attachment-id="${item.id}">
+            <span class="attachment-file-icon" aria-hidden="true">X</span>
+            <span class="attachment-file-info">
+              <span class="attachment-file-name">${escapeHtml(item.name)}</span>
+              <span class="attachment-file-meta">Excel · ${formatFileSize(item.size)}</span>
+            </span>
+            <button class="attachment-remove" type="button" data-remove-attachment="${item.id}" aria-label="删除附件">×</button>
+          </div>`;
+      }).join("");
+
+      attachmentPreview.hidden = false;
+      composer.classList.add("active", "has-attachment");
+      restoreQueriesAfterAttachment();
+    }
+
+    function removeAttachment(id) {
+      const removed = attachments.find(item => item.id === id);
+      if (removed && removed.objectUrl) URL.revokeObjectURL(removed.objectUrl);
+      attachments = attachments.filter(item => item.id !== id);
+      activeAttachmentType = attachments.length ? attachments[attachments.length - 1].type : "";
+      renderAttachmentPreview();
+    }
+
+    function addAttachments(fileList, type) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      stopQueryCarousel();
+      tag.hidden = true;
+      if (!attachments.length) prompt.value = "";
+      prompt.placeholder = "发消息...";
+      activeAttachmentType = type;
+      files.forEach(file => {
+        attachments.push({
+          id: String(++attachmentSeq),
+          type,
+          name: file.name,
+          size: file.size,
+          objectUrl: type === "image" ? URL.createObjectURL(file) : ""
+        });
+      });
+      renderAttachmentPreview();
+    }
+
+    function closeMenus(except) {
+      menus.forEach(menu => {
+        if (menu !== except) menu.classList.remove("open");
+      });
+      if (except !== attachMenu) plusBtn.setAttribute("aria-expanded", "false");
+      if (except !== modeMenu) autoBtn.setAttribute("aria-expanded", "false");
+      if (except !== skillMenu) skillBtn.setAttribute("aria-expanded", "false");
+      if (except !== skillMenu) resetSkillSearch();
+    }
+
+    function toggleMenu(menu, button) {
+      const willOpen = !menu.classList.contains("open");
+      closeMenus(menu);
+      menu.classList.toggle("open", willOpen);
+      if (button) button.setAttribute("aria-expanded", String(willOpen));
+      if (menu === skillMenu && willOpen) requestAnimationFrame(() => skillSearch.focus());
+      if (menu === skillMenu && !willOpen) resetSkillSearch();
+      composer.classList.add("active");
+    }
+
+    function filterSkills() {
+      const keyword = skillSearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+      skillMenu.querySelectorAll("[data-skill]").forEach(item => {
+        const name = item.dataset.skill.toLowerCase();
+        const isVisible = !keyword || name.includes(keyword);
+        item.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+      skillSearchEmpty.classList.toggle("visible", visibleCount === 0);
+    }
+
+    function resetSkillSearch() {
+      if (!skillSearch.value) return;
+      skillSearch.value = "";
+      filterSkills();
+    }
+
+    function setMode(mode) {
+      stopQueryCarousel();
+      autoModeLabel.textContent = mode;
+      prompt.placeholder = placeholders[mode] || placeholders["自动"];
+      document.querySelectorAll("[data-mode]").forEach(item => {
+        item.classList.toggle("selected", item.dataset.mode === mode);
+      });
+      autoBtn.classList.toggle("active", mode !== "执行");
+      composer.classList.add("active");
+    }
+
+    function setDeepSelection(isSelected) {
+      deepBtn.classList.toggle("is-on", isSelected);
+      deepBtn.setAttribute("aria-pressed", String(isSelected));
+      composer.classList.toggle("deep-selected", isSelected);
+      deepTag.hidden = !isSelected;
+      if (isSelected) composer.classList.add("active");
+    }
+
+    function renderQueries(tabName) {
+      const queries = tabName === "excel" ? excelQuerySuggestions : tabName === "image" ? imageQuerySuggestions : querySets[tabName] || [];
+      queryList.innerHTML = queries
+        .map(query => `<button class="query-chip" type="button" title="${escapeHtml(query)}" data-query="${escapeHtml(query)}">${escapeHtml(query)}</button>`)
+        .join("");
+    }
+
+    function stopQueryCarousel() {
+      if (queryCarouselTimer) window.clearInterval(queryCarouselTimer);
+      queryCarouselTimer = 0;
+      queryCarousel.hidden = true;
+    }
+
+    function showQueryCarouselItem() {
+      const nextText = defaultQueryCarousel[queryCarouselIndex % defaultQueryCarousel.length];
+      queryCarouselText.classList.add("is-leaving");
+      window.setTimeout(() => {
+        queryCarouselText.textContent = nextText;
+        queryCarouselText.classList.remove("is-leaving");
+        queryCarouselIndex += 1;
+      }, 180);
+    }
+
+    function startQueryCarousel() {
+      if (activeScenario || attachments.length || prompt.value.trim()) {
+        stopQueryCarousel();
+        return;
+      }
+      queryCarousel.hidden = false;
+      queryCarouselIndex = 0;
+      queryCarouselText.textContent = defaultQueryCarousel[queryCarouselIndex];
+      queryCarouselIndex = 1;
+      if (queryCarouselTimer) window.clearInterval(queryCarouselTimer);
+      queryCarouselTimer = window.setInterval(showQueryCarouselItem, 1000);
+    }
+
+    function renderDefaultState() {
+      activeScenario = "";
+      stage.classList.add("default-state");
+      heroPrimary.textContent = "AI经营中心";
+      heroSubhead.textContent = "全场景覆盖，全链路智能";
+      grid.innerHTML = defaultCards.map(makeCard).join("");
+      queryList.innerHTML = "";
+      tag.hidden = true;
+      tag.classList.remove("tag-list");
+      clearSkillSelections();
+      clearAttachments();
+      prompt.placeholder = "";
+      startQueryCarousel();
+      document.querySelectorAll(".tag").forEach(button => {
+        button.classList.remove("active");
+        button.setAttribute("aria-pressed", "false");
+      });
+    }
+
+    function renderSkills(tabName) {
+      const data = skillSets[tabName] || skillSets["商品"];
+      const cards = Array.from({ length: 12 }, (_, index) => data.cards[index % data.cards.length]);
+
+      activeScenario = tabName;
+      stopQueryCarousel();
+      stage.classList.remove("default-state");
+      heroPrimary.textContent = "商品焕新";
+      heroSubhead.textContent = "素材精修，品效拉满";
+      grid.innerHTML = cards.map(makeCard).join("");
+      setTag(tabName);
+      renderQueries(tabName);
+
+      document.querySelectorAll(".tag").forEach(button => {
+        const active = button.dataset.tab === tabName;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    document.querySelectorAll(".tag").forEach(button => {
+      button.addEventListener("click", () => {
+        if (activeScenario === button.dataset.tab) {
+          renderDefaultState();
+          return;
+        }
+        renderSkills(button.dataset.tab);
+      });
+    });
+
+    queryList.addEventListener("click", event => {
+      const button = event.target.closest("[data-query]");
+      if (!button) return;
+      prompt.value = button.dataset.query;
+      prompt.focus();
+      composer.classList.add("active");
+    });
+
+    tag.addEventListener("click", event => {
+      const skillButton = event.target.closest(".clear-skill");
+      if (skillButton) {
+        selectedSkills = selectedSkills.filter(skill => skill !== skillButton.dataset.skill);
+        renderSkillTags();
+        return;
+      }
+      if (event.target.closest(".clear-tag")) clearTag();
+    });
+
+    deepTag.addEventListener("click", event => {
+      if (event.target.closest(".clear-deep")) setDeepSelection(false);
+    });
+
+    attachmentPreview.addEventListener("click", event => {
+      const removeButton = event.target.closest("[data-remove-attachment]");
+      if (!removeButton) return;
+      event.stopPropagation();
+      removeAttachment(removeButton.dataset.removeAttachment);
+      prompt.focus();
+    });
+
+    plusBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      toggleMenu(attachMenu, plusBtn);
+    });
+
+    autoBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      toggleMenu(modeMenu, autoBtn);
+    });
+
+    skillBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      toggleMenu(skillMenu, skillBtn);
+    });
+
+    skillSearch.addEventListener("click", event => event.stopPropagation());
+    skillSearch.addEventListener("input", filterSkills);
+    skillSearch.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      closeMenus();
+      skillBtn.focus();
+    });
+
+    imageUploadItem.addEventListener("click", event => {
+      event.stopPropagation();
+      closeMenus();
+      imageFileInput.click();
+    });
+
+    imageFileInput.addEventListener("change", () => {
+      addAttachments(imageFileInput.files, "image");
+      imageFileInput.value = "";
+    });
+
+    excelUploadItem.addEventListener("click", event => {
+      event.stopPropagation();
+      closeMenus();
+      excelFileInput.click();
+    });
+
+    excelFileInput.addEventListener("change", () => {
+      addAttachments(excelFileInput.files, "excel");
+      excelFileInput.value = "";
+    });
+
+    productClose.addEventListener("click", () => {
+      productPicker.classList.remove("open");
+    });
+
+    productPicker.addEventListener("click", event => {
+      const option = event.target.closest("[data-product-range]");
+      if (!option) return;
+      productPicker.querySelectorAll("[data-product-range]").forEach(item => item.classList.remove("selected"));
+      option.classList.add("selected");
+      productStatus.textContent = "已选择";
+      productStatus.style.color = "#653cff";
+      productStatus.style.background = "#f0ebff";
+      composer.classList.add("active");
+    });
+
+    document.querySelectorAll("[data-mode]").forEach(item => {
+      item.addEventListener("click", () => {
+        setMode(item.dataset.mode);
+        closeMenus();
+      });
+    });
+
+    document.querySelectorAll("[data-skill]").forEach(item => {
+      item.addEventListener("click", () => {
+        toggleSkillSelection(item.dataset.skill);
+      });
+    });
+
+    createSkillBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      prompt.value = "";
+      toggleSkillSelection("创建技能");
+      prompt.focus();
+    });
+
+    deepBtn.addEventListener("click", () => {
+      setDeepSelection(!deepBtn.classList.contains("is-on"));
+    });
+
+    knowledgeToggle.addEventListener("click", () => {
+      const isOn = !knowledgeToggle.classList.contains("is-on");
+      knowledgeToggle.classList.toggle("is-on", isOn);
+      knowledgeToggle.setAttribute("aria-pressed", String(isOn));
+      composer.classList.add("active");
+    });
+
+    sendBtn.addEventListener("click", () => {
+      prompt.value = "";
+      clearAttachments();
+      composer.classList.remove("active");
+      productPicker.classList.remove("open");
+      closeMenus();
+      setDeepSelection(false);
+    });
+
+    prompt.addEventListener("focus", () => composer.classList.add("active"));
+    prompt.addEventListener("input", () => {
+      if (!activeScenario && !attachments.length && tag.hidden && !prompt.value.trim()) {
+        startQueryCarousel();
+        return;
+      }
+      stopQueryCarousel();
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".composer")) closeMenus();
+    });
+
+    function fitStage() {
+      const scale = Math.min(window.innerWidth / 1640, window.innerHeight / 1036);
+      stageShell.style.width = `${1640 * scale}px`;
+      stageShell.style.height = `${1036 * scale}px`;
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitStage);
+    renderDefaultState();
+    fitStage();
+  </script>
+</body>
+</html>

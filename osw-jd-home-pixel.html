@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1" />
+  <title>京东采销工作台 - 1920 像素还原</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      min-width: 1920px;
+      background: #eef0f5;
+      font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    .page {
+      position: relative;
+      width: 1920px;
+      margin: 0;
+      line-height: 0;
+      background: #eef0f5;
+    }
+
+    img {
+      display: block;
+      width: 1920px;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .dialog-mask {
+      position: absolute;
+      left: 1494px;
+      top: 1030px;
+      width: 426px;
+      height: 286px;
+      background: #fff;
+      line-height: normal;
+      z-index: 2;
+    }
+
+    .dialog-box {
+      --violet: #653cff;
+      --soft: #f4f0ff;
+      position: absolute;
+      left: 1513px;
+      top: 1154px;
+      width: 390px;
+      height: 142px;
+      border: 1.5px solid #c5b4ff;
+      border-radius: 5px;
+      background: #fff;
+      color: #222833;
+      font-size: 13px;
+      line-height: normal;
+      box-shadow: 0 2px 9px rgba(126, 85, 255, .08);
+      z-index: 3;
+    }
+
+    .dialog-box:focus-within {
+      border-color: var(--violet);
+      box-shadow: 0 7px 22px rgba(101, 60, 255, .15);
+    }
+
+    .dialog-status {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -84px;
+      height: 28px;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 0 11px;
+      border: 1px solid #ebeef5;
+      border-radius: 7px;
+      background: #fff;
+      color: #596273;
+      font-size: 12px;
+      box-shadow: 0 6px 18px rgba(29, 33, 41, .08);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .dialog-status.visible { display: flex; }
+
+    .recommend-skills {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -48px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid #eef1f6;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(29, 33, 41, .08);
+      overflow: hidden;
+    }
+
+    .recommend-title {
+      flex: 0 0 auto;
+      color: #9aa3b2;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .recommend-list {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+
+    .recommend-list::-webkit-scrollbar { display: none; }
+
+    .recommend-chip {
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #e1e5ee;
+      border-radius: 14px;
+      background: #fff;
+      color: #596273;
+      font: inherit;
+      font-size: 13px;
+      padding: 0 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 33, 41, .04);
+    }
+
+    .recommend-chip:hover {
+      color: var(--violet);
+      border-color: #d7c9ff;
+      background: #f7f3ff;
+    }
+
+    .query-suggestions {
+      position: absolute;
+      left: 1513px;
+      top: 126px;
+      width: 390px;
+      height: 198px;
+      padding: 0 0 8px;
+      background: #fff;
+      line-height: normal;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .query-head {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #8993a4;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .query-refresh {
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      color: #8993a4;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .query-refresh:hover { color: #653cff; }
+
+    .query-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .query-item {
+      width: 100%;
+      min-height: 24px;
+      border: 0;
+      background: transparent;
+      color: #596273;
+      cursor: pointer;
+      font: inherit;
+      font-size: 18px;
+      line-height: 24px;
+      padding: 0;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .query-item:hover { color: #653cff; }
+
+    .prompt-row {
+      height: 91px;
+      padding: 22px 18px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .prompt-tag {
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 4px 0 8px;
+      border-radius: 5px;
+      background: #f0ebff;
+      color: var(--violet);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .prompt-tag[hidden] { display: none; }
+
+    .prompt-tag button {
+      width: 18px;
+      height: 18px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--violet);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font: inherit;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .prompt-tag button:hover { background: #e5dcff; }
+
+    .prompt-input {
+      flex: 1;
+      min-width: 0;
+      height: 68px;
+      resize: none;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #2d333b;
+      font: inherit;
+      font-size: 14px;
+      line-height: 22px;
+      padding: 0;
+    }
+
+    .prompt-input::placeholder { color: #b5bdc9; }
+
+    .dialog-tools {
+      position: absolute;
+      left: 16px;
+      right: 17px;
+      bottom: 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .tool {
+      height: 31px;
+      border: 1px solid #dce1eb;
+      border-radius: 5px;
+      background: #fff;
+      color: #18202d;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      padding: 0 8px;
+      box-shadow: 0 1px 3px rgba(18, 28, 50, .04);
+    }
+
+    .tool:hover,
+    .tool.active,
+    .tool[aria-expanded="true"] {
+      color: var(--violet);
+      background: var(--soft);
+      border-color: #d7c9ff;
+    }
+
+    .tool.icon-only {
+      width: 23px;
+      height: 32px;
+      border-color: transparent;
+      padding: 0;
+      color: #101318;
+      font-size: 27px;
+      font-weight: 600;
+      box-shadow: none;
+    }
+
+    .tool.icon-only:hover { background: transparent; }
+
+    .tool .ico {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      color: currentColor;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tool-spacer { flex: 1; }
+
+    .send {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      transform: translateX(-5px);
+      border-radius: 6px;
+      border: 0;
+      background: #a477f0;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .send:hover { background: #9368eb; }
+
+    .send svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dialog-menu,
+    .product-picker {
+      position: absolute;
+      z-index: 20;
+      border: 1px solid #eceff4;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(29, 33, 41, .14);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: .16s ease;
+      color: #333a46;
+    }
+
+    .dialog-menu.open,
+    .product-picker.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .attach-menu {
+      left: 0;
+      bottom: 48px;
+      width: 150px;
+      padding: 8px;
+    }
+
+    .mode-menu {
+      left: 42px;
+      bottom: 48px;
+      width: 132px;
+      padding: 8px;
+    }
+
+    .skill-menu {
+      left: 0;
+      bottom: 48px;
+      width: 300px;
+      padding: 10px;
+    }
+
+    .scene-menu {
+      right: 48px;
+      bottom: 48px;
+      width: 138px;
+      padding: 9px;
+    }
+
+    .menu-search {
+      height: 29px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 9px;
+      border-radius: 5px;
+      background: #f5f6f8;
+      color: #b2b6bf;
+      font-size: 13px;
+    }
+
+    .menu-search input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #333a46;
+      font: inherit;
+      padding: 0;
+    }
+
+    .menu-list {
+      margin-top: 7px;
+      display: grid;
+      gap: 2px;
+      max-height: 210px;
+      overflow: auto;
+    }
+
+    .menu-item {
+      width: 100%;
+      min-height: 34px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: #333a46;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 18px minmax(0, auto) minmax(0, 1fr);
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      text-align: left;
+    }
+
+    .menu-item:hover,
+    .menu-item.selected {
+      color: var(--violet);
+      background: #f6f2ff;
+    }
+
+    .menu-item small {
+      color: #8a93a3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .scene-menu .menu-item {
+      min-height: 38px;
+      grid-template-columns: 20px 1fr;
+      gap: 10px;
+      padding: 6px 8px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .scene-ico {
+      width: 18px;
+      height: 18px;
+      color: #595959;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .scene-ico.fill {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .menu-empty {
+      display: none;
+      padding: 20px 0 14px;
+      color: #98a2b3;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .menu-empty.visible { display: block; }
+
+    .menu-foot {
+      margin-top: 8px;
+      height: 32px;
+      border-top: 1px solid #f0f2f6;
+      display: grid;
+      place-items: center;
+      color: var(--violet);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .product-picker {
+      left: 0;
+      bottom: 48px;
+      width: 390px;
+      padding: 12px;
+    }
+
+    .product-picker-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1f2530;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .product-status {
+      margin-left: auto;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f5f6f8;
+      color: #8a93a3;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .product-close {
+      width: 20px;
+      height: 20px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: #8a93a3;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .product-box {
+      margin-top: 10px;
+      border: 1px dashed #d8dde8;
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .product-placeholder {
+      color: #7d8798;
+      font-size: 12px;
+      line-height: 20px;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .product-filter {
+      height: 28px;
+      border: 1px solid #dde1e8;
+      border-radius: 5px;
+      background: #fff;
+      color: #4d5666;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      padding: 0 9px;
+    }
+
+    .product-filter:hover,
+    .product-filter.selected {
+      color: var(--violet);
+      border-color: #d7c9ff;
+      background: #f7f3ff;
+    }
+  </style>
+</head>
+<body>
+  <main class="page" aria-label="京东采销工作台页面 1920 像素视觉还原">
+    <img src="./osw-jd-home-reference.png" alt="京东采销工作台页面截图" />
+    <section class="query-suggestions" aria-label="猜你想问">
+      <div class="query-head">
+        <span>猜你想问</span>
+        <button class="query-refresh" type="button" id="queryRefresh" aria-label="换一换">↻ 换一换</button>
+      </div>
+      <div class="query-list" id="queryList"></div>
+    </section>
+    <div class="dialog-mask" aria-hidden="true"></div>
+    <section class="dialog-box" id="composer" aria-label="超级助手输入框">
+      <div class="dialog-status" id="dialogStatus"></div>
+      <div class="recommend-skills" aria-label="推荐技能">
+        <span class="recommend-title">推荐技能</span>
+        <div class="recommend-list" id="recommendList"></div>
+      </div>
+
+      <section class="product-picker" id="productPicker" aria-label="选择商品范围">
+        <div class="product-picker-head">
+          <span>请选择商品范围并确认</span>
+          <span class="product-status" id="productStatus">未填写</span>
+          <button class="product-close" type="button" id="productClose" aria-label="关闭选择商品范围">×</button>
+        </div>
+        <div class="product-box">
+          <div class="product-placeholder">
+            <div>1. 您可粘贴/输入/上传SKUid；</div>
+            <div>2. 也可输入筛选指标，如“类目为运动鞋的商品”；</div>
+            <div>3. 还可使用下方选品模板、常用指标快捷筛选。</div>
+          </div>
+          <div class="product-actions">
+            <button class="product-filter" type="button" data-product-range="所有品">所有品</button>
+            <button class="product-filter" type="button" data-product-range="动销商品">动销商品</button>
+            <button class="product-filter" type="button" data-product-range="主站上柜商品">主站上柜商品</button>
+            <button class="product-filter" type="button" data-product-range="常用指标">常用指标</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="prompt-row">
+        <span class="prompt-tag" id="tag" hidden><span id="tagText"></span><button type="button" id="clearTag" aria-label="移除标签">×</button></span>
+        <textarea class="prompt-input" id="prompt" rows="2" placeholder="请输入问题/任务"></textarea>
+      </div>
+
+      <div class="dialog-tools">
+        <button class="tool icon-only" type="button" id="plusBtn" aria-label="添加" aria-expanded="false">+</button>
+        <button class="tool" type="button" id="modeBtn" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5"></circle>
+            <path d="m6.6 5.4 4 2.6-4 2.6V5.4Z"></path>
+          </svg>
+          <span id="modeLabel">执行</span>
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.2 3.5 3.5 3.5-3.5"></path></svg>
+        </button>
+        <button class="tool" type="button" id="skillBtn" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M9.3 2.5 13.5 6.7 6.7 13.5 2.5 9.3 9.3 2.5Z"></path>
+            <path d="M5.5 8.5 7.5 10.5"></path>
+          </svg>
+          <span>技能</span>
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.2 3.5 3.5 3.5-3.5"></path></svg>
+        </button>
+        <button class="tool" type="button" id="sceneBtn" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="3.8" cy="8" r="1.7"></circle>
+            <circle cx="12.2" cy="4" r="1.7"></circle>
+            <circle cx="12.2" cy="12" r="1.7"></circle>
+            <path d="M5.3 7.2 10.6 4.8M5.3 8.8l5.3 3.4"></path>
+          </svg>
+          <span>业务场景</span>
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.2 3.5 3.5 3.5-3.5"></path></svg>
+        </button>
+        <div class="tool-spacer"></div>
+        <button class="send" type="button" id="sendBtn" aria-label="发送">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+        </button>
+
+        <div class="dialog-menu attach-menu" id="attachMenu">
+          <button class="menu-item" type="button" data-attach="上传图片"><span>▧</span><span>上传图片</span></button>
+          <button class="menu-item" type="button" data-attach="上传excel"><span>▤</span><span>上传excel</span></button>
+          <button class="menu-item" type="button" id="chooseProductItem"><span>◇</span><span>选择商品</span></button>
+        </div>
+
+        <div class="dialog-menu mode-menu" id="modeMenu">
+          <button class="menu-item" type="button" data-mode="自动"><span>↻</span><span>自动</span></button>
+          <button class="menu-item" type="button" data-mode="问答"><span>?</span><span>问答</span></button>
+          <button class="menu-item selected" type="button" data-mode="执行"><span>▶</span><span>执行</span></button>
+          <button class="menu-item" type="button" data-mode="网页代理"><span>AI</span><span>网页代理</span></button>
+        </div>
+
+        <div class="dialog-menu skill-menu" id="skillMenu">
+          <label class="menu-search" for="skillSearch"><span aria-hidden="true">⌕</span><input id="skillSearch" type="search" placeholder="请输入关键词" autocomplete="off"></label>
+          <div class="menu-list">
+            <button class="menu-item selected" type="button" data-skill="商品特殊属性打标"><span>⚒</span><span>商品特殊属性打标</span><small>线上智能化多个标签的打标操作</small></button>
+            <button class="menu-item" type="button" data-skill="商品上下柜"><span>⚒</span><span>商品上下柜</span><small>一键完成多场景商品上下架操作</small></button>
+            <button class="menu-item" type="button" data-skill="库存巡检"><span>⚒</span><span>库存巡检</span><small>多维度查询商品及赠品现货状态</small></button>
+            <button class="menu-item" type="button" data-skill="价格巡检"><span>⚒</span><span>价格巡检</span><small>抓取全渠道商品前台展示售价</small></button>
+            <button class="menu-item" type="button" data-skill="商详主图巡检"><span>⚒</span><span>商详主图巡检</span><small>检查指定 SKU 主图是否含指定元素</small></button>
+            <button class="menu-item" type="button" data-skill="商品归属修改"><span>⚒</span><span>商品归属修改</span><small>快速变更商品对接人员与岗位信息</small></button>
+            <button class="menu-item" type="button" data-skill="搜索词排名监控"><span>⚒</span><span>搜索词排名监控</span><small>追踪核心关键词搜索排名变化</small></button>
+            <button class="menu-item" type="button" data-skill="商品中差评回复"><span>⚒</span><span>商品中差评回复</span><small>快速回复中差评</small></button>
+            <button class="menu-item" type="button" data-skill="搜索意图分析"><span>⚒</span><span>搜索意图分析</span><small>定位人群画像</small></button>
+          </div>
+          <div class="menu-empty" id="skillSearchEmpty">未找到匹配技能</div>
+          <div class="menu-foot">⊕ 技能广场</div>
+        </div>
+
+        <div class="dialog-menu scene-menu" id="sceneMenu">
+          <button class="menu-item selected" type="button" data-scene="商品">
+            <svg class="scene-ico" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 5V4a3 3 0 0 1 6 0v1"></path>
+              <rect x="3" y="5" width="10" height="9" rx="1.4"></rect>
+              <path d="M6 8h4"></path>
+            </svg>
+            <span>商品</span>
+          </button>
+          <button class="menu-item" type="button" data-scene="选品">
+            <svg class="scene-ico" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4.6 5V4a3 3 0 0 1 6 0v1"></path>
+              <path d="M2.8 5h8v8.6H2.8z"></path>
+              <circle cx="11.7" cy="11.3" r="2.2"></circle>
+              <path d="m13.2 12.9 1.5 1.5"></path>
+            </svg>
+            <span>选品</span>
+          </button>
+          <button class="menu-item" type="button" data-scene="商家">
+            <svg class="scene-ico" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="4.7" r="2.6"></circle>
+              <path d="M2.8 13.4c.5-2.7 2.3-4.1 5.2-4.1s4.7 1.4 5.2 4.1"></path>
+              <path d="M7.5 10.4 8 12.2l.5-1.8"></path>
+            </svg>
+            <span>商家</span>
+          </button>
+          <button class="menu-item" type="button" data-scene="数据">
+            <svg class="scene-ico fill" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.2 13.8c-.1 0-.2-.1-.2-.2V2.4c0-.1.1-.2.2-.2h1c.1 0 .2.1.2.2v10h10.4c.1 0 .2.1.2.2v1c0 .1-.1.2-.2.2H2.2Zm2-2.4c-.1 0-.2-.1-.2-.2V8.9c0-.1.1-.2.2-.2h1c.1 0 .2.1.2.2v2.3c0 .1-.1.2-.2.2h-1Zm3.1 0c-.1 0-.2-.1-.2-.2V6.3c0-.1.1-.2.2-.2h1c.1 0 .2.1.2.2v4.9c0 .1-.1.2-.2.2h-1Zm3.1 0c-.1 0-.2-.1-.2-.2V4c0-.1.1-.2.2-.2h1c.1 0 .2.1.2.2v7.2c0 .1-.1.2-.2.2h-1Zm-5.5-4.9 2.5-2.2 2 .9 3-3 .8.8-3.5 3.5-2-.9-2.1 1.9-.7-1Z"></path>
+            </svg>
+            <span>数据</span>
+          </button>
+          <button class="menu-item" type="button" data-scene="调价">
+            <svg class="scene-ico fill" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.3 8.2c1.1-2.4 3.1-3.7 5.7-3.7 1.6 0 3 .6 4.1 1.7v-.8c0-.1.1-.2.2-.2h.9c.1 0 .2.1.2.2v3.3c0 .1-.1.2-.2.2H10c-.1 0-.2-.1-.2-.2v-.9c0-.1.1-.2.2-.2h1.5C10.6 6.5 9.4 6 8 6c-2 0-3.5.9-4.4 2.7-.1.1-.2.2-.3.2h-.9c-.1 0-.2-.1-.1-.3Zm11.4-.4c-1.1 2.4-3.1 3.7-5.7 3.7-1.6 0-3-.6-4.1-1.7v.8c0 .1-.1.2-.2.2h-.9c-.1 0-.2-.1-.2-.2V7.3c0-.1.1-.2.2-.2H6c.1 0 .2.1.2.2v.9c0 .1-.1.2-.2.2H4.5C5.4 9.5 6.6 10 8 10c2 0 3.5-.9 4.4-2.7.1-.1.2-.2.3-.2h.9c.1 0 .2.1.1.3ZM5.2 7h5.6v1.2H5.2V7Zm0 2.2H9v1.2H5.2V9.2Z"></path>
+            </svg>
+            <span>调价</span>
+          </button>
+          <button class="menu-item" type="button" data-scene="营销">
+            <svg class="scene-ico" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.7 6.9 7.2 2.4h5v5l-4.5 4.5a1.7 1.7 0 0 1-2.4 0L2.7 9.3a1.7 1.7 0 0 1 0-2.4Z"></path>
+              <circle cx="10.4" cy="4.5" r="1"></circle>
+            </svg>
+            <span>营销</span>
+          </button>
+          <button class="menu-item" type="button" data-scene="投广">
+            <svg class="scene-ico" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="2.3" y="4" width="11.4" height="8.6" rx="2"></rect>
+              <path d="M4.4 10.5 5.7 6.4h1.1l1.3 4.1M4.8 9.2h2.7"></path>
+              <path d="M9.2 6.4h1.7c1.1 0 1.9.8 1.9 2.1s-.8 2-1.9 2H9.2V6.4Z"></path>
+            </svg>
+            <span>投广</span>
+          </button>
+          <button class="menu-item" type="button" data-scene="采购">
+            <svg class="scene-ico" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="3.3" y="4.8" width="9.4" height="9" rx="1.3"></rect>
+              <path d="M5.3 3v3M10.7 3v3M5.6 8.2h4.8M6.4 10.5h3.2"></path>
+              <path d="M7.2 1.9h1.6v2H7.2z"></path>
+            </svg>
+            <span>采购</span>
+          </button>
+          <button class="menu-item" type="button" data-scene="库存">
+            <svg class="scene-ico" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.2 6.5 8 3.4l4.8 3.1v7.1"></path>
+              <path d="M4.5 13.6V8h7v5.6"></path>
+              <path d="M6 10h2.2v3.6H6zM8.2 10H10v3.6H8.2z"></path>
+            </svg>
+            <span>库存</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const composer = document.getElementById("composer");
+    const prompt = document.getElementById("prompt");
+    const status = document.getElementById("dialogStatus");
+    const tag = document.getElementById("tag");
+    const tagText = document.getElementById("tagText");
+    const plusBtn = document.getElementById("plusBtn");
+    const modeBtn = document.getElementById("modeBtn");
+    const skillBtn = document.getElementById("skillBtn");
+    const sceneBtn = document.getElementById("sceneBtn");
+    const modeLabel = document.getElementById("modeLabel");
+    const sendBtn = document.getElementById("sendBtn");
+    const attachMenu = document.getElementById("attachMenu");
+    const modeMenu = document.getElementById("modeMenu");
+    const skillMenu = document.getElementById("skillMenu");
+    const sceneMenu = document.getElementById("sceneMenu");
+    const recommendList = document.getElementById("recommendList");
+    const queryList = document.getElementById("queryList");
+    const queryRefresh = document.getElementById("queryRefresh");
+    const skillSearch = document.getElementById("skillSearch");
+    const skillSearchEmpty = document.getElementById("skillSearchEmpty");
+    const productPicker = document.getElementById("productPicker");
+    const productStatus = document.getElementById("productStatus");
+    const menus = [attachMenu, modeMenu, skillMenu, sceneMenu];
+
+    const placeholders = {
+      "自动": "请输入问题让AI给你做任务，比如：帮我出一份上周销量报告",
+      "执行": "请输入要执行的任务，例如批量改标题或优化素材图",
+      "问答": "请输入想咨询的问题，我来直接回答",
+      "网页代理": "请输入网页任务，我来帮你访问、提取或操作页面",
+      "商品": "请输入商品SKU、链接或商品标题，我来处理商品任务",
+      "选品": "输入心仪品类，一键筛选热门爆款",
+      "商家": "输入商家名称、店铺或合作需求，我来处理商家相关任务",
+      "数据": "输入要查看的数据指标，例如转化、流量、库存或价格带",
+      "调价": "说出调价目标，例如跟价竞品、恢复毛利或批量改价",
+      "营销": "输入活动目标，我来生成素材、卖点和投放建议",
+      "投广": "输入投放目标、预算或人群，我来规划投广任务",
+      "采购": "输入采购对象、数量或供应计划，我来处理采购任务",
+      "库存": "输入仓库、SKU或预警规则，我来检查库存风险",
+      "上传图片": "请描述图片处理任务，也可以继续选择技能",
+      "上传excel": "请描述表格任务，例如批量处理SKU或导入巡检名单"
+    };
+
+    const sceneContent = {
+      "选品": {
+        queries: ["【三级部门】的【三级品类】最近1周的引品建议", "我想了解【】内，【】最新资讯", "【三级品类】近30天有哪些蓝海品类机会？", "请对标【竞品/品牌】推荐可引入的爆款商品", "【类目】近期站外热搜增长最快的商品趋势是什么？"],
+        skills: ["站外热搜趋势", "品类消费趋势", "京喜商品自动化批量认领", "蓝海品类需求挖掘", "竞品爆款对标选品"]
+      },
+      "商品": {
+        queries: ["帮我把这批sku做中台上柜", "我有一批sku要在标题增加【618】", "帮我给一批商品打上【新品】标签", "sku特殊属性里设置为【厂直发货】", "帮我批量替换这批商品的主图为【图片链接】"],
+        skills: ["商品特殊属性打标", "商品上下柜", "商品归属修改", "批量改标题", "批量换图"]
+      },
+      "商家": {
+        queries: ["需要进行产品线绑定店铺", "请处理产品线解绑店铺", "请检查【店铺名称】是否存在资质合规风险", "帮我巡检【商家】近7日 DSR 是否异常", "查询【供应商】资质是否即将到期"],
+        skills: ["供应商资质风险巡检", "产品线绑定店铺", "店铺资质合规核验", "店铺 DSR 运维管控", "平台规则风控自查"]
+      },
+      "数据": {
+        queries: ["昨日销量Top10的品牌", "昨天有没有需要关注的搜索词，比如搜索词暴增/暴跌", "有哪些商家近7日的广告消耗下滑超过10%", "分析【商品/店铺】近7日转化漏斗哪里流失最多", "近7天【类目】流量来源占比有什么变化"],
+        skills: ["搜索词排名监控", "搜索意图分析", "商品转化漏斗拆解", "销量异动数据诊断", "流量来源归因统计"]
+      },
+      "调价": {
+        queries: ["请帮忙巡检APP和PC端的商品价格", "未来7天有没有商品有破价风险", "请抓取【商品】的竞品实时价格并给出调价建议", "为【活动】批量配置阶梯价", "测算【大促】期间这批商品的调价成本和毛利影响"],
+        skills: ["价格巡检", "竞品实时比价抓取", "批量阶梯定价配置", "大促调价成本测算", "改价合规风控校验"]
+      },
+      "营销": {
+        queries: ["搜索会场下拉关键词提报", "查看商品参与了哪些营销活动", "批量给这批商品设置【满减/单品促销】活动", "创建【活动名称】的定金预售商品清单", "检查【商品】报名百亿补贴是否存在风险"],
+        skills: ["营销活动巡检", "营销风险巡检", "批量设置单品促销", "批量创建定金预售活动", "百亿补贴竞价活动报名 SPU"]
+      },
+      "投广": {
+        queries: ["创建cps单品计划", "帮我推荐潜力单品", "投放快车计划", "帮我优化【关键词】投放出价和匹配方式", "复盘【计划名称】近7日广告 ROI 和预算消耗"],
+        skills: ["关键词投放优化", "投放素材效果测款", "广告定向人群圈选", "投放预算拆分管控", "广告投产 ROI 复盘"]
+      },
+      "采购": {
+        queries: ["出单规则参数配置", "赠品缺货监测", "请巡检【供应商】资质风险并输出处理建议", "帮我批量绑定这批采销视频到对应商品", "根据【商品】销量预测采购补货建议"],
+        skills: ["供应商资质风险巡检", "采销视频批量绑定", "供应商议价成本管控", "到货商品入仓质检", "多备选货源统筹"]
+      },
+      "库存": {
+        queries: ["当前哪些商品有断货风险？", "暂停售卖 SKU 到货后如何录入库存？", "巡检【仓库】主仓库存低于安全库存的 SKU", "查询这批订单是否存在库存锁定或发货异常", "帮我为【类目/SKU】配置安全库存阈值"],
+        skills: ["库存巡检", "商品主仓库存巡检", "订单状态巡检", "预暂停 SKU 到货录入", "安全库存阈值配置"]
+      }
+    };
+
+    let activeScene = "商品";
+    let queryOffset = 0;
+
+    function renderRecommendations(scene) {
+      const skills = (sceneContent[scene] || sceneContent["商品"]).skills;
+      recommendList.innerHTML = skills
+        .map(skill => `<button class="recommend-chip" type="button" data-recommend-skill="${skill}">${skill}</button>`)
+        .join("");
+    }
+
+    function renderQueries(scene) {
+      const queries = (sceneContent[scene] || sceneContent["商品"]).queries;
+      const rotated = queries.map((_, index) => queries[(index + queryOffset) % queries.length]);
+      queryList.innerHTML = rotated
+        .map(query => `<button class="query-item" type="button" data-query="${query}">${query}</button>`)
+        .join("");
+    }
+
+    function renderSceneContent(scene) {
+      activeScene = scene;
+      queryOffset = 0;
+      renderRecommendations(scene);
+      renderQueries(scene);
+    }
+
+    function closeMenus(except) {
+      menus.forEach(menu => {
+        if (menu !== except) menu.classList.remove("open");
+      });
+      plusBtn.setAttribute("aria-expanded", String(except === attachMenu));
+      modeBtn.setAttribute("aria-expanded", String(except === modeMenu));
+      skillBtn.setAttribute("aria-expanded", String(except === skillMenu));
+      sceneBtn.setAttribute("aria-expanded", String(except === sceneMenu));
+      if (except !== skillMenu) resetSkillSearch();
+    }
+
+    function toggleMenu(menu, button) {
+      const willOpen = !menu.classList.contains("open");
+      closeMenus(willOpen ? menu : null);
+      if (willOpen) {
+        menu.classList.add("open");
+        button.setAttribute("aria-expanded", "true");
+        productPicker.classList.remove("open");
+        if (menu === skillMenu) requestAnimationFrame(() => skillSearch.focus());
+      }
+    }
+
+    function setTag(value, prefix = "") {
+      tagText.textContent = `${prefix}${value}`;
+      tag.hidden = false;
+      prompt.placeholder = placeholders[value] || "请输入指令或回车直接发起技能";
+      prompt.focus();
+    }
+
+    function clearTag() {
+      tag.hidden = true;
+      prompt.placeholder = placeholders[modeLabel.textContent] || "请输入问题/任务";
+    }
+
+    function resetSkillSearch() {
+      if (!skillSearch.value) return;
+      skillSearch.value = "";
+      filterSkills();
+    }
+
+    function filterSkills() {
+      const keyword = skillSearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+      skillMenu.querySelectorAll("[data-skill]").forEach(item => {
+        const name = item.dataset.skill.toLowerCase();
+        const isVisible = !keyword || name.includes(keyword);
+        item.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+      skillSearchEmpty.classList.toggle("visible", visibleCount === 0);
+    }
+
+    function showStatus(text) {
+      status.textContent = text;
+      status.classList.add("visible");
+    }
+
+    plusBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      toggleMenu(attachMenu, plusBtn);
+    });
+
+    modeBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      toggleMenu(modeMenu, modeBtn);
+    });
+
+    skillBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      toggleMenu(skillMenu, skillBtn);
+    });
+
+    sceneBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      toggleMenu(sceneMenu, sceneBtn);
+    });
+
+    document.getElementById("clearTag").addEventListener("click", clearTag);
+    skillSearch.addEventListener("click", event => event.stopPropagation());
+    skillSearch.addEventListener("input", filterSkills);
+
+    attachMenu.querySelectorAll("[data-attach]").forEach(item => {
+      item.addEventListener("click", () => {
+        setTag(item.dataset.attach);
+        showStatus(`${item.dataset.attach} 已选择`);
+        closeMenus();
+      });
+    });
+
+    document.getElementById("chooseProductItem").addEventListener("click", event => {
+      event.stopPropagation();
+      closeMenus();
+      productPicker.classList.add("open");
+    });
+
+    document.getElementById("productClose").addEventListener("click", () => {
+      productPicker.classList.remove("open");
+    });
+
+    productPicker.querySelectorAll("[data-product-range]").forEach(item => {
+      item.addEventListener("click", () => {
+        productPicker.querySelectorAll("[data-product-range]").forEach(option => option.classList.remove("selected"));
+        item.classList.add("selected");
+        productStatus.textContent = "已选择";
+        productStatus.style.color = "#653cff";
+        productStatus.style.background = "#f0ebff";
+        setTag(item.dataset.productRange);
+      });
+    });
+
+    modeMenu.querySelectorAll("[data-mode]").forEach(item => {
+      item.addEventListener("click", () => {
+        modeMenu.querySelectorAll("[data-mode]").forEach(option => option.classList.remove("selected"));
+        item.classList.add("selected");
+        modeLabel.textContent = item.dataset.mode;
+        modeBtn.classList.toggle("active", item.dataset.mode !== "执行");
+        prompt.placeholder = placeholders[item.dataset.mode] || "请输入问题/任务";
+        closeMenus();
+        prompt.focus();
+      });
+    });
+
+    skillMenu.querySelectorAll("[data-skill]").forEach(item => {
+      item.addEventListener("click", () => {
+        skillMenu.querySelectorAll("[data-skill]").forEach(option => option.classList.remove("selected"));
+        item.classList.add("selected");
+        setTag(item.dataset.skill, "@");
+        closeMenus();
+      });
+    });
+
+    sceneMenu.querySelectorAll("[data-scene]").forEach(item => {
+      item.addEventListener("click", () => {
+        sceneMenu.querySelectorAll("[data-scene]").forEach(option => option.classList.remove("selected"));
+        item.classList.add("selected");
+        setTag(item.dataset.scene);
+        renderSceneContent(item.dataset.scene);
+        closeMenus();
+      });
+    });
+
+    recommendList.addEventListener("click", event => {
+      const button = event.target.closest("[data-recommend-skill]");
+      if (!button) return;
+      setTag(button.dataset.recommendSkill, "@");
+      prompt.placeholder = "请输入指令或回车直接发起技能";
+      closeMenus();
+    });
+
+    queryList.addEventListener("click", event => {
+      const button = event.target.closest("[data-query]");
+      if (!button) return;
+      prompt.value = button.dataset.query;
+      setTag(activeScene);
+      closeMenus();
+    });
+
+    queryRefresh.addEventListener("click", () => {
+      const queries = (sceneContent[activeScene] || sceneContent["商品"]).queries;
+      queryOffset = (queryOffset + 1) % queries.length;
+      renderQueries(activeScene);
+    });
+
+    sendBtn.addEventListener("click", () => {
+      const inputText = prompt.value.trim();
+      const tagValue = tag.hidden ? "" : tagText.textContent.trim();
+      const finalText = inputText || `${tagValue || modeLabel.textContent || "任务"} 已提交，开始执行`;
+      showStatus(`已发送：${finalText}`);
+      prompt.value = "";
+      productPicker.classList.remove("open");
+      closeMenus();
+    });
+
+    prompt.addEventListener("keydown", event => {
+      if (event.key !== "Enter" || event.shiftKey) return;
+      event.preventDefault();
+      sendBtn.click();
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".dialog-box")) {
+        closeMenus();
+        productPicker.classList.remove("open");
+      }
+    });
+
+    renderSceneContent("商品");
+  </script>
+</body>
+</html>

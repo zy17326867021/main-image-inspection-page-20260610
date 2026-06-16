@@ -1,4 +1,9 @@
-# 商详主图巡检
+# 页面原型预览
 
-Static GitHub Pages export for the Figma-generated page.
+这个仓库用于发布三个静态 HTML 页面：
 
+- `ai-3-home-working.html`
+- `figma-page.html`
+- `osw-jd-home.html`
+
+根目录 `index.html` 是预览入口页。
